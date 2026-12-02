@@ -47,7 +47,7 @@ Useful sub-commands:
 | `extract` | only ingest + evidence store, prints what was read |
 | `plan` | only compose and lint the plan, no rendering |
 | `build --plan FILE` | render a hand-edited plan (the reviewer's edit path) |
-| `verify` | re-render from the saved plan and compare hashes |
+| `verify` | re-render from the saved plan and print a byte-hash comparison |
 | `inspect` | print the layout table, panel boxes and text fits |
 | `env` | print the environment probe (tools, fonts, capabilities) |
 | `demo` | run the bundled example end to end |

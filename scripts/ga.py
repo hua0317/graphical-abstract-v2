@@ -521,10 +521,42 @@ def main(argv=None):
     if args.command == "demo":
         return cmd_demo(args)
     if args.command == "verify":
-        workdir = os.path.join(args.work, "_repro_base")
-        print(json.dumps({"repro_dir": workdir,
-                          "files": os.listdir(workdir) if os.path.isdir(workdir) else []}))
-        return 0
+        # re-render from the plan already on disk and prove the export is stable
+        base = os.path.join(args.work, "_repro_base")
+        env = ga_env.probe()
+        plan_path = os.path.join(args.work, "plan.json")
+        if not os.path.isfile(plan_path):
+            print(json.dumps({"error": "no plan.json in %s; run 'run' or 'plan' first"
+                              % args.work}))
+            return 2
+        with open(plan_path, "r", encoding="utf-8") as fh:
+            plan = json.load(fh)
+        material = ga_ingest.ingest(args.input, args.work)
+        brief = ga_plan.load_case(args.input)
+        ev = ga_evidence.build(material, brief.get("instruction", "") + "\n"
+                               + brief.get("task_md", ""), brief)
+        import tempfile
+        import shutil
+        tmp = tempfile.mkdtemp(prefix="ga_verify_")
+        try:
+            paths, elements, theme, font, _ = stage_render(plan, material, ev, env, tmp,
+                                                           args.work)
+            report = {"plan": plan_path, "rendered": sorted(os.path.basename(v)
+                                                            for v in paths.values()),
+                      "identical": {}, "sha256": {}}
+            for k in ("svg", "pdf", "png"):
+                a = os.path.join(base, "figure." + k)
+                b = paths.get(k)
+                if os.path.isfile(a) and b:
+                    ha, hb = sha256_file(a), sha256_file(b)
+                    report["identical"][k] = ha == hb
+                    report["sha256"][k] = {"base": ha[:16], "now": hb[:16]}
+            report["stable"] = all(report["identical"].values()) \
+                if report["identical"] else None
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+        return 0 if report.get("stable") else 2
     return cmd_run(args)
 
 

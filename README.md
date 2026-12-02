@@ -68,6 +68,13 @@ examples/expected/           the artefacts that input produces (compare against 
 environment/resources.yaml   runtime requirements
 ```
 
+## Verify a delivered figure
+
+```bash
+python scripts/ga.py verify --input <case> --work <work> --out <out>
+# -> {"identical": {"svg": true, "pdf": true, "png": true}, "stable": true}
+```
+
 ## Determinism
 
 Two runs on the same input produce byte-identical `figure.svg` / `figure.pdf` / `figure.png`.
