@@ -71,7 +71,7 @@ environment/resources.yaml   runtime requirements
 ## Verify a delivered figure
 
 ```bash
-python scripts/ga.py verify --input <case> --work <work> --out <out>
+python scripts/ga.py verify --work <work>        # --input is recovered from work/material.json
 # -> {"identical": {"svg": true, "pdf": true, "png": true}, "stable": true}
 ```
 

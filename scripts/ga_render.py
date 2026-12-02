@@ -11,8 +11,10 @@ from __future__ import print_function
 
 import math
 import os
+import re
 
-from ga_util import CLOSE_PUNCT, ensure_dir, has_cjk, norm_ws, wrap
+from ga_util import (CLOSE_PUNCT, FULLWIDTH_CLOSE, ensure_dir, has_cjk, norm_ws,
+                     wrap)
 from ga_chart import compute as compute_chart
 
 try:
@@ -107,6 +109,10 @@ class Renderer(object):
         self.warnings = []
         self.truncations = []
         self._probe = None
+        # CJK lines break per character, so a closing mark can land alone; one em
+        # of the wrap width is reserved so hanging it never crosses the panel rule
+        self.hang = bool(re.search(u"[\u4e00-\u9fff]", str(plan.get("meta", {}).get("subtitle", "")) +
+                                   str(plan.get("meta", {}).get("title", "")))) or             str(plan.get("language", "")).lower().startswith("zh")
 
     # ------------------------------------------------------------ text engine
     def _measure(self, txt, size, weight="normal"):
@@ -127,25 +133,33 @@ class Renderer(object):
         cur = size
         lines, cut = [s], False
         while cur >= min_size:
-            lines, cut = wrap(s, width_pt, lambda t: self._measure(t, cur, weight),
-                              max_lines=max_lines)
+            hang = cur if self.hang else 0.0
+            lines, cut = wrap(s, width_pt - hang,
+                              lambda t: self._measure(t, cur, weight),
+                              max_lines=max_lines, em=hang)
             if not cut and all(self._measure(l, cur, weight) <=
                                width_pt + 0.4 + self._hang_slack(l, cur, weight)
                                for l in lines):
                 return lines, cur, False
             cur -= 0.25
         # final pass at the floor: what is measured here is exactly what is drawn
-        lines, cut = wrap(s, width_pt, lambda t: self._measure(t, min_size, weight),
-                          max_lines=max_lines)
+        hang = min_size if self.hang else 0.0
+        lines, cut = wrap(s, width_pt - hang,
+                          lambda t: self._measure(t, min_size, weight),
+                          max_lines=max_lines, em=hang)
         return lines, min_size, True
 
     def _hang_slack(self, line, size, weight="normal"):
-        """A line ending in hanging punctuation may extend one em into the margin."""
+        """A line ending in hanging punctuation may extend one mark into the margin."""
         if not line or line[-1] not in CLOSE_PUNCT:
             return 0.0
-        return (self._measure(u"\u3002", size, weight) or size) + 0.2
+        if line[-1] in FULLWIDTH_CLOSE:
+            return size + 0.2      # a full-width mark is exactly one em
+        return (self._measure(line[-1], size, weight) or size * 0.3) + 0.2
 
-    def _block_h(self, lines, size, lh=1.2):
+    def _block_h(self, lines, size, lh=1.25):
+        # slightly looser than the 1.22 used when drawing: the estimate must be
+        # the pessimistic side or the last line lands on the panel rule
         return len(lines) * size * lh
 
     def _fit_block(self, s, width_pt, max_h, sizes, max_lines=14, weight="normal"):
@@ -155,9 +169,10 @@ class Renderer(object):
         floating in white space; a crowded panel steps down the ladder instead.
         """
         for size in sizes:
-            lines, cut = wrap(s, width_pt,
+            hang = size if self.hang else 0.0
+            lines, cut = wrap(s, width_pt - hang,
                               lambda t, z=size: self._measure(t, z, weight),
-                              max_lines=max_lines)
+                              max_lines=max_lines, em=hang)
             if cut:
                 continue
             if self._block_h(lines, size) <= max_h + 0.6:
@@ -335,7 +350,7 @@ class Renderer(object):
         x = pr["x"] + 4.4
         w = pr["w"] - 8.8
         glyph = p.get("glyph") or "sample"
-        gs = min(w * 0.42, 24.0)
+        gs = min(w * 0.56, 34.0)
         stats = (p.get("stats") or [])[:2]
         bullets = [b for b in (p.get("bullets") or []) if b][:2]
         bot = pr["y"] + pr["h"] - 3.0
@@ -346,12 +361,12 @@ class Renderer(object):
         for b in bullets:
             bullet_reserve += 2 * 6.2 * 1.22 + 1.4
         q = p.get("question") or ""
-        cap = min(9.2, max(6.4, w / 9.0))
-        ladder = [round(cap - 0.6 * k, 2) for k in range(7)]
+        cap = min(12.2, max(6.6, w / 7.2))
+        ladder = [round(cap - 0.55 * k, 2) for k in range(11)]
         q_h = self._para_fill(x, top, w, q, pr["id"], ladder,
                               max(avail * 0.55, avail - bullet_reserve), max_lines=16,
                               evidence=p.get("evidence"))
-        self._glyph(glyph, x + gs / 2, y0 + gs / 2 + 1.0, gs, accent, pr["id"])
+        self._glyph(glyph, x + gs * 0.36, y0 + gs / 2 + 1.0, gs, accent, pr["id"])
         yy = top + q_h + 2.8
         for b in bullets:
             if yy > bot - stats_h - 6.0:
@@ -381,35 +396,49 @@ class Renderer(object):
             self._para(x, y0, w, "(no method steps were found in the source)", 6.0,
                        pr["id"], max_lines=3, color=th.muted)
             return
-        avail = pr["y"] + pr["h"] - y0 - 2.0
-        gap_min, gap_max = 2.8, 9.0
-        tw = w - 8.4
+        avail = pr["y"] + pr["h"] - y0 - 5.0
+        gap_min, gap_max = 4.4, 11.0
 
         def build(det_size, lab_size, max_det):
             """Card heights that hug their own text: no stretched empty boxes."""
+            # the step number and the label share the first line; the label must
+            # start clear of the numeral at whatever size the ladder picked
+            lx = 3.2 + self._measure("8", lab_size, "bold") + 2.0
+            tw = w - lx - 0.8
             cards = []
             for st in steps:
-                lab, lsz, _ = self._fit(st.get("label") or "", tw, lab_size, 1, "bold")
+                lab, lsz, _ = self._fit(st.get("label") or "", tw, lab_size, 2, "bold")
                 lines, dsz, cut = [], det_size, False
                 if st.get("detail"):
                     lines, dsz, cut = self._fit(st["detail"], tw, det_size, max_det)
                 h = self._block_h(lab, lsz) + 4.6
                 if lines:
                     h += 1.2 + self._block_h(lines, dsz)
-                cards.append({"lab": lab, "lsz": lsz, "lines": lines, "dsz": dsz,
-                              "h": h, "cut": cut})
+                cards.append({"lab": lab, "lsz": lsz, "lx": lx, "lines": lines,
+                              "dsz": dsz, "h": h, "cut": cut, "tw": tw})
             return cards
 
-        # type ladder first, then how many detail lines each card may keep
+        # Type ladder: take the largest size at which every card keeps its text.
+        # Only when even the smallest step overflows do we start clipping lines.
+        ladder = ((8.0, 9.0), (7.6, 8.6), (7.2, 8.2), (6.8, 7.8), (6.4, 7.4),
+                  (6.2, 7.2), (5.9, 6.9), (5.6, 6.6), (5.3, 6.3), (5.0, 6.0))
         cards, total = None, 0.0
-        for det_size, lab_size in ((6.2, 7.2), (5.9, 6.9), (5.6, 6.6), (5.3, 6.3), (5.0, 6.0)):
-            for max_det in (10, 8, 6, 5, 4, 3, 2):
-                cards = build(det_size, lab_size, max_det)
-                total = sum(c["h"] for c in cards) + gap_min * (len(cards) - 1)
-                if total <= avail:
-                    break
-            if total <= avail:
+        for det_size, lab_size in ladder:
+            cards = build(det_size, lab_size, 40)
+            total = sum(c["h"] for c in cards) + gap_min * (len(cards) - 1)
+            if total <= avail and not any(c["cut"] for c in cards):
                 break
+        if total > avail or any(c["cut"] for c in cards):
+            det_size, lab_size = ladder[-1]
+            for max_det in (10, 8, 6, 5, 4, 3, 2):
+                trial = build(det_size, lab_size, max_det)
+                tt = sum(c["h"] for c in trial) + gap_min * (len(trial) - 1)
+                if tt <= avail:
+                    cards, total = trial, tt
+                    break
+            else:
+                cards = trial
+                total = tt
 
         if total > avail and total > 0:
             # even the smallest ladder does not fit: shrink proportionally and let
@@ -434,7 +463,7 @@ class Renderer(object):
                       color=accent, panel=pr["id"], kind="step_num")
             ly = top + 1.2
             for k, line in enumerate(c["lab"]):
-                self._txt(x + 7.6, ly + k * c["lsz"] * 1.2 + c["lsz"] * 0.9, line,
+                self._txt(x + c["lx"], ly + k * c["lsz"] * 1.2 + c["lsz"] * 0.9, line,
                           c["lsz"], weight="bold", panel=pr["id"],
                           kind="step_label" if k == 0 else "step_label_cont")
             ly += len(c["lab"]) * c["lsz"] * 1.2 + 1.2
@@ -447,7 +476,7 @@ class Renderer(object):
                     "reason": "step detail cut to %d of %d line(s) by panel height"
                               % (keep, len(c["lines"]))})
             for k, line in enumerate(lines):
-                self._txt(x + 7.6, ly + k * c["dsz"] * 1.22 + c["dsz"] * 0.9, line,
+                self._txt(x + c["lx"], ly + k * c["dsz"] * 1.22 + c["dsz"] * 0.9, line,
                           c["dsz"], color=th.muted, panel=pr["id"],
                           kind="step_detail" if k == 0 else "step_detail_cont",
                           evidence=st.get("evidence"))
@@ -472,57 +501,74 @@ class Renderer(object):
                       if e.get("from") in order and e.get("to") in order
                       and abs(order[e["to"]] - order[e["from"]]) > 1]
         lane = 7.5 if long_edges else 0.0
-        while len(nodes) > 2 and avail / len(nodes) < 18.0:
+        while len(nodes) > 2 and avail / len(nodes) < 30.0:
             nodes.pop()
-        gsz = 8.0
+        gsz = 5.6
         bx0 = x + 2.0 + lane
         bw = w - 4.0 - lane
-        tx = bx0 + gsz + 4.6
-        tw = bw - (gsz + 4.6)
-        placed, heights = [], []
-        for nd in nodes:
-            lines, size, _ = self._fit(nd.get("label") or "", tw, 5.9, 2)
-            bh = max(gsz + 4.0, self._block_h(lines, size) + 4.4)
-            placed.append({"nd": nd, "lines": lines, "size": size, "h": bh})
-            heights.append(bh)
-        gap = 9.0 if len(placed) > 1 else 0.0
-        total = sum(heights) + gap * (len(placed) - 1)
-        if total > avail:
-            k = avail / total
-            for pl in placed:
-                pl["h"] *= k
-            total = avail
+        tx = bx0 + gsz + 5.4
+        tw = bw - (gsz + 5.4)
+        gap_min = 13.0
+
+        # the card is sized from the lines it really holds: a two-line label in a
+        # one-line box is what pushes the next arrow onto the text
+        placed = []
+        for size0 in (6.6, 6.3, 6.0, 5.7, 5.4, 5.2, 5.0):
+            placed = []
+            for nd in nodes:
+                lines, size, _ = self._fit(nd.get("label") or "", tw, size0, 2)
+                bh = max(gsz + 7.0, len(lines) * size * 1.30 + 5.2)
+                placed.append({"nd": nd, "lines": lines, "size": size, "h": bh})
+            total = sum(pl["h"] for pl in placed) + gap_min * (len(placed) - 1)
+            if total <= avail or len(placed) <= 2:
+                break
+        gap = gap_min
         extra = max(0.0, avail - total)
-        if len(placed) > 1:
-            add = min(extra / (len(placed) - 1), 6.0)
+        if len(placed) > 1 and extra > 0:
+            add = min(extra / (len(placed) - 1), 9.0)
             gap += add
             extra -= add * (len(placed) - 1)
-        top = y0 + max(0.0, min(extra * 0.3, 8.0))
+        top = y0 + max(0.0, min(extra * 0.3, 6.0))
         pos = {}
         for pl in placed:
             bh = pl["h"]
             self._rect(bx0, top, bw, bh, th.tint, ec=accent, lw=0.5, radius=1.8,
                        zorder=2, panel=pr["id"], kind="node")
-            self._glyph(pl["nd"].get("glyph", "sample"), bx0 + 2.0 + gsz / 2,
-                        top + bh / 2, min(gsz, bh - 2.0), accent, pr["id"])
-            ty = top + (bh - self._block_h(pl["lines"], pl["size"])) / 2.0
+            # one symbol for every node: a colour chip, never a mini illustration
+            # at 5 pt, which reads as a smudge rather than an icon
+            dot = Circle((bx0 + 2.2 + gsz / 2, top + bh / 2), gsz * 0.32,
+                         facecolor=accent, edgecolor="none", zorder=4)
+            self.ax.add_patch(dot)
+            self.reg.add("node_dot", dot, panel=pr["id"])
+            htext = len(pl["lines"]) * pl["size"] * 1.30
+            ty = top + max(1.4, (bh - htext) / 2.0)
             for k, line in enumerate(pl["lines"]):
-                self._txt(tx, ty + k * pl["size"] * 1.22 + pl["size"] * 0.9, line,
+                self._txt(tx, ty + k * pl["size"] * 1.30 + pl["size"] * 0.92, line,
                           pl["size"], panel=pr["id"],
                           kind="node_label" if k == 0 else "node_label_cont",
                           evidence=pl["nd"].get("evidence"))
             pos[pl["nd"]["id"]] = (bx0, top, top + bh, bx0 + bw)
             top += bh + gap
         lane_x = x + 2.0 + lane / 2.0
+        cx = bx0 + bw / 2.0
         for e in edges:
             if e["from"] not in pos or e["to"] not in pos:
                 continue
             a, b = pos[e["from"]], pos[e["to"]]
             sign = e.get("sign", "+")
-            if b[1] >= a[2] - 0.5:
-                self._arrow(a[0] + 9.0, a[2] - 0.2, b[0] + 9.0, b[1] + 0.2,
-                            color=th.muted, sign=sign, panel=pr["id"],
-                            label=e.get("label"))
+            adjacent = order[e["to"]] == order[e["from"]] + 1
+            if adjacent and b[1] >= a[2] - 0.5:
+                # straight down the centre line, label in the gap beside the shaft
+                self._arrow(cx, a[2] - 0.2, cx, b[1] + 0.2, color=th.muted, sign=sign,
+                            panel=pr["id"], label=e.get("label"))
+            elif lane and b[1] >= a[2] - 0.5:
+                # a skip edge never cuts through the cards in between: it leaves
+                # the source on the left lane and re-enters at the target row
+                y1, y2 = (a[1] + a[2]) / 2.0, (b[1] + b[2]) / 2.0
+                self._line(a[0], y1, lane_x, y1, color=th.muted, lw=0.8, panel=pr["id"])
+                self._line(lane_x, y1, lane_x, y2, color=th.muted, lw=0.8, panel=pr["id"])
+                self._arrow(lane_x, y2, b[0] + 0.2, y2, color=th.muted, sign=sign,
+                            panel=pr["id"])
             elif b[2] <= a[1] + 0.5:
                 y1 = (a[1] + a[2]) / 2.0
                 y2 = (b[1] + b[2]) / 2.0
@@ -544,7 +590,10 @@ class Renderer(object):
         x = pr["x"] + 4.4
         w = pr["w"] - 8.8
         chart = p.get("chart") or {}
-        badges = [b for b in (p.get("badges") or []) if b.get("value")][:2]
+        metrics = [m for m in (p.get("metrics") or []) if m.get("value")][:3]
+        # a badge and a metric row usually carry the same number; showing both
+        # would print it twice and stack two texts in one cell
+        badges = [] if metrics else [b for b in (p.get("badges") or []) if b.get("value")][:2]
         badge_h = 11.0 if badges else 0.0
         if badges:
             bw = (w - 2.4 * (len(badges) - 1)) / len(badges)
@@ -552,19 +601,26 @@ class Renderer(object):
                 bx = x + i * (bw + 2.4)
                 self._rect(bx, y0, bw, badge_h - 1.0, th.tint, ec="none", radius=1.4,
                            zorder=2, panel=pr["id"], kind="badge")
-                self._txt(bx + 2.0, y0 + 4.4, str(b.get("value", ""))[:10], 6.8,
-                          weight="bold", color=accent, panel=pr["id"],
-                          kind="badge_value", evidence=b.get("evidence"))
-                self._para(bx + 2.0, y0 + 4.2, bw - 3.0, str(b.get("label", ""))[:24],
-                           5.0, pr["id"], max_lines=1, color=th.muted)
+                val = str(b.get("value", ""))[:10]
+                self._txt(bx + 2.0, y0 + 5.4, val, 6.8, weight="bold", color=accent,
+                          panel=pr["id"], kind="badge_value", evidence=b.get("evidence"))
+                vw = self._measure(val, 6.8, "bold")
+                self._txt(bx + 2.0 + vw + 1.8, y0 + 5.2, str(b.get("label", ""))[:24],
+                          5.0, color=th.muted, panel=pr["id"], kind="badge_label")
         y_chart = y0 + (badge_h + 2.0 if badges else 0.0)
         chart_h = pr["y"] + pr["h"] - y_chart - 2.0
         box = {"x": x, "y": y_chart, "w": w, "h": max(chart_h, 26)}
         model = compute_chart(chart, self.material)
         p["_chart_model"] = model
-        metrics = [m for m in (p.get("metrics") or []) if m.get("value")][:3]
         if not model.get("labels") and metrics:
-            self._metrics(pr, metrics, accent, y0, th)
+            self._metrics(pr, metrics, accent, y_chart, th)
+        elif not model.get("labels") and p.get("note"):
+            # no table, no numbers: the finding itself is the panel, set to fill it
+            cap = min(11.4, max(6.8, w / 7.6))
+            ladder = [round(cap - 0.5 * k, 2) for k in range(10)]
+            self._para_fill(x, y0 + 2.0, w, p["note"], pr["id"], ladder,
+                            max(12.0, pr["y"] + pr["h"] - y0 - 6.0),
+                            max_lines=12, evidence=p.get("evidence"))
         elif not model.get("labels"):
             self._para(x, y0 + 3, w, "no plottable data was found in this case", 6.0,
                        pr["id"], max_lines=2, color=th.muted)
@@ -572,24 +628,34 @@ class Renderer(object):
             self._chart(box, model, pr, accent)
 
     def _metrics(self, pr, metrics, accent, y0, th):
-        """Numbers reported in the text, presented as values - never as a fake chart."""
+        """Numbers reported in the text, presented as values - never as a fake chart.
+
+        One number on a tall panel is set large and sits in the optical centre;
+        three numbers keep a compact stack. Neither is stretched to the panel
+        floor, which would read as a chart with missing bars.
+        """
         x = pr["x"] + 4.4
         w = pr["w"] - 8.8
         avail = pr["y"] + pr["h"] - y0 - 2.0
-        cell = avail / len(metrics)
+        n = max(1, len(metrics))
+        vs = 18.0 if n == 1 else (14.0 if n == 2 else 12.0)
+        block = min(avail, n * (vs * 2.6 + 8.0))
+        top0 = y0 + max(0.0, (avail - block) * (0.34 if n == 1 else 0.0))
+        cell = block / n
         for i, m in enumerate(metrics):
-            top = y0 + i * cell
+            top = top0 + i * cell
             if i:
                 self._line(x, top, x + w, top, color=th.rule, lw=0.4, panel=pr["id"])
-            self._txt(x, top + 9.0, str(m.get("value", ""))[:8], 12.5, weight="bold",
+            val = str(m.get("value", ""))[:8]
+            self._txt(x, top + vs * 0.78, val, vs, weight="bold",
                       color=accent, panel=pr["id"], kind="metric_value",
                       evidence=m.get("evidence"))
             unit = str(m.get("unit") or "")
             if unit:
-                self._txt(x + self._measure(str(m.get("value", ""))[:8], 12.5) + 1.6,
-                          top + 8.6, unit[:8], 6.0, color=accent, panel=pr["id"],
+                self._txt(x + self._measure(val, vs, "bold") + 1.8,
+                          top + vs * 0.74, unit[:8], 6.0, color=accent, panel=pr["id"],
                           kind="metric_unit")
-            self._para(x, top + 10.0, w, str(m.get("label", ""))[:40], 5.8, pr["id"],
+            self._para(x, top + vs * 0.9, w, str(m.get("label", ""))[:40], 6.0, pr["id"],
                        max_lines=2, color=th.muted)
 
     def _legend_row(self, x, y, w, names):
@@ -626,7 +692,7 @@ class Renderer(object):
             widest = max([self._measure(l, tick_size) for l in labels] or [0])
             pad_b = (5.0 if xlab else 0.4) + 2.0 + min(26.0, widest * 0.5 + 2.0)
         else:
-            pad_b = (5.0 if xlab else 0.4) + 1.4 + n_tick_lines * (tick_size * 1.24)
+            pad_b = (5.0 if xlab else 0.4) + 2.6 + n_tick_lines * (tick_size * 1.24)
         pad_t = 4.4 + (5.4 if (model.get("n_label") or "") and not multi else 0.0)
         pad_r = 1.2
         legend_h = 6.2 if multi else 0.0
@@ -760,7 +826,7 @@ class Renderer(object):
             best = None
             for chars in (28, 18, 12, 8):
                 sub = lab if len(lab) <= chars else lab[:chars - 1] + u"\u2026"
-                lines, _ = wrap(sub, width_pt, lambda t: self._measure(t, size),
+                lines, _ = wrap(sub, width_pt, lambda t: self._measure(t, size), em=size,
                                 max_lines=2)
                 if len(lines) <= 2 and all(self._measure(l, size) <= width_pt for l in lines):
                     best = lines
@@ -777,8 +843,10 @@ class Renderer(object):
         hl = p.get("headline") or {}
         hl_h = 21.0 if hl.get("value") else 0.0
         room = max(10.0, bot - hl_h - y0 - 3.0)
-        self._para_fill(x, y0, w, st, pr["id"],
-                        [9.4, 8.8, 8.2, 7.6, 7.1, 6.7, 6.3],
+        # a short conclusion on a tall panel should read large, not float small
+        cap = min(12.0, max(7.4, w / 7.0))
+        ladder = [round(cap - 0.55 * k, 2) for k in range(11)]
+        self._para_fill(x, y0, w, st, pr["id"], ladder,
                         room, max_lines=14, evidence=p.get("evidence"))
         if hl.get("value"):
             box_y = bot - hl_h
@@ -801,16 +869,27 @@ class Renderer(object):
         light = self._tint(col, 0.84)
         try:
             if kind == "soil":
-                self._rect(cx - r, cy - r * 0.15, size, r * 0.62, "#CBB38C", radius=0.5,
+                # a soil column read as a column: three horizons in a cut face,
+                # with a seedling on top. At 34 pt the bands still separate.
+                top = cy + r * 0.62
+                bot = cy - r * 0.86
+                self._rect(cx - r * 0.72, bot, size * 0.72, top - bot, "#EFE3CE",
+                           ec="#B99C74", lw=0.55, radius=0.7, zorder=3,
                            panel=panel, kind="glyph_part")
-                for dx, dy, s in [(-0.42, -0.02, 0.2), (0.06, -0.14, 0.16),
-                                  (0.36, 0.02, 0.13)]:
-                    c = Circle((cx + dx * size, cy + dy * size), s * size * 0.5,
-                               facecolor="#8C6E4A", edgecolor="none", zorder=4)
-                    self.ax.add_patch(c)
-                    self.reg.add("glyph_part", c, panel=panel)
-                self._rect(cx - r * 0.38, cy - r * 0.72, r * 0.76, r * 0.3, "#7FA05B",
-                           radius=1.6, panel=panel, kind="glyph_part")
+                bands = [(0.10, 0.62, "#6E5138"), (-0.28, 0.10, "#A9825A"),
+                         (-0.86, -0.28, "#D3BB95")]
+                for ylo, yhi, col in bands:
+                    self._rect(cx - r * 0.66, cy + r * ylo, r * 1.33, r * (yhi - ylo),
+                               col, ec="none", radius=0.25, zorder=4,
+                               panel=panel, kind="glyph_part")
+                # seedling: one stem, two leaves clear of the soil surface
+                stem_top = top + r * 0.56
+                self._line(cx, top, cx, stem_top, color="#4F7A34", lw=1.0,
+                           zorder=5, panel=panel)
+                self._leaf(cx, stem_top - r * 0.10, -r * 0.44, r * 0.26,
+                           "#6FA044", panel)
+                self._leaf(cx, stem_top - r * 0.02, r * 0.44, r * 0.26,
+                           "#7FAF50", panel)
             elif kind == "plant":
                 self._line(cx, cy + r * 0.95, cx, cy - r * 0.75, color="#4F7A34",
                            lw=1.4, panel=panel)

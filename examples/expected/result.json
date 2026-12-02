@@ -1,36 +1,36 @@
 {
  "artifacts": [
   {
-   "bytes": 38201,
+   "bytes": 37754,
    "format": "svg",
    "id": "art_svg",
    "path": "figure.svg",
    "role": "editable_source",
-   "sha256": "0bdd1633be4893e70d76eaae7d71c6834e48a06e4840ecbd8224b72900b3d7fd"
+   "sha256": "d42c0b5f2112529d51aa0e5f2f7f44417f3fa8b2c3ca2fc6654c99fea16f4125"
   },
   {
-   "bytes": 44258,
+   "bytes": 43862,
    "format": "pdf",
    "id": "art_pdf",
    "path": "figure.pdf",
    "role": "vector_export",
-   "sha256": "385024df71eea66c63646da829b1577a7774f2b6d0f08b1066bb029cd344641b"
+   "sha256": "c2a268c9dc759785400805fc21a8855f2dc5153059d20c31e6184447d0d62547"
   },
   {
-   "bytes": 242332,
+   "bytes": 247507,
    "format": "png",
    "id": "art_png",
    "path": "figure.png",
    "role": "raster_export",
-   "sha256": "49e8252e21e03d013322928c5b0442dfff74c28e8c15ca4f67bc150845c64e36"
+   "sha256": "9697a9c2b75ac5220c3e1e4221b588a962d4adc7ea9bbd31451c93322fef0be9"
   },
   {
-   "bytes": 117111,
+   "bytes": 119390,
    "format": "png",
    "id": "art_gray",
    "path": "figure_gray.png",
    "role": "grayscale_preview",
-   "sha256": "abf30c79cf8e43b75f2e11f1dfce4df3459c147e4be9b81bc77fc0033f368352"
+   "sha256": "23bf2de09e7ddbe542f59281a2e534ce08f7656c61624587b0c8c0c6c3e71f49"
   }
  ],
  "case_id": "demo-en-001",
@@ -82,13 +82,13 @@
    },
    {
     "check": "pdf_fonts_embedded",
-    "detail": "6 embedded font stream(s); 3 face(s): CPUQYB+DejaVuSans, GAUZHA+DejaVuSans, GPSRVJ+DejaVuSans-Bold",
+    "detail": "8 embedded font stream(s); 4 face(s): CPUQYB+DejaVuSans, DEPXYQ+DejaVuSans-Bold, GAUZHA+DejaVuSans, HJLGLF+MicrosoftYaHei",
     "ok": true,
     "severity": "info"
    },
    {
     "check": "svg_text_live",
-    "detail": "71 <text> elements (editable), 150 <g> groups, 0 raster <image>",
+    "detail": "74 <text> elements (editable), 155 <g> groups, 0 raster <image>",
     "ok": true,
     "severity": "info"
    },
@@ -100,13 +100,13 @@
    },
    {
     "check": "svg_font_declared",
-    "detail": "font-family declarations: 'DejaVu Sans', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif",
+    "detail": "font-family declarations: 'DejaVu Sans', 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', 'Arial', sans-serif",
     "ok": true,
     "severity": "info"
    },
    {
     "check": "pdf_text_roundtrip",
-    "detail": "12/13 labels recovered from the exported PDF via pdftotext (92%)",
+    "detail": "11/13 labels recovered from the exported PDF via pdftotext (85%)",
     "ok": true,
     "severity": "info"
    },
@@ -178,25 +178,25 @@
    },
    {
     "check": "file_svg",
-    "detail": "figure.svg, 38201 bytes, sha256 0bdd1633be48",
+    "detail": "figure.svg, 37754 bytes, sha256 d42c0b5f2112",
     "ok": true,
     "severity": "info"
    },
    {
     "check": "file_pdf",
-    "detail": "figure.pdf, 44258 bytes, sha256 385024df71ee",
+    "detail": "figure.pdf, 43862 bytes, sha256 c2a268c9dc75",
     "ok": true,
     "severity": "info"
    },
    {
     "check": "file_png",
-    "detail": "figure.png, 242332 bytes, sha256 49e8252e21e0",
+    "detail": "figure.png, 247507 bytes, sha256 9697a9c2b75a",
     "ok": true,
     "severity": "info"
    },
    {
     "check": "file_gray",
-    "detail": "figure_gray.png, 117111 bytes, sha256 abf30c79cf8e",
+    "detail": "figure_gray.png, 119390 bytes, sha256 23bf2de09e7d",
     "ok": true,
     "severity": "info"
    }
@@ -250,20 +250,20 @@
     "layer": "panel_frame"
    },
    {
-    "first_element_id": "glyph_part_21",
-    "layer": "glyph_part"
-   },
-   {
     "first_element_id": "panel_accent_07",
     "layer": "panel_accent"
    },
    {
-    "first_element_id": "step_box_34",
+    "first_element_id": "step_box_37",
     "layer": "step_box"
    },
    {
-    "first_element_id": "headline_box_92",
+    "first_element_id": "headline_box_97",
     "layer": "headline_box"
+   },
+   {
+    "first_element_id": "glyph_part_22",
+    "layer": "glyph_part"
    },
    {
     "first_element_id": "line_05",
@@ -274,11 +274,11 @@
     "layer": "panel_badge"
    },
    {
-    "first_element_id": "legend_chip_66",
+    "first_element_id": "legend_chip_72",
     "layer": "legend_chip"
    },
    {
-    "first_element_id": "arrow_41",
+    "first_element_id": "arrow_45",
     "layer": "arrow"
    },
    {
@@ -306,59 +306,63 @@
     "layer": "para_cont"
    },
    {
-    "first_element_id": "stat_value_26",
+    "first_element_id": "stat_value_29",
     "layer": "stat_value"
    },
    {
-    "first_element_id": "stat_label_27",
+    "first_element_id": "stat_label_30",
     "layer": "stat_label"
    },
    {
-    "first_element_id": "step_num_36",
+    "first_element_id": "step_num_39",
     "layer": "step_num"
    },
    {
-    "first_element_id": "step_label_37",
+    "first_element_id": "step_label_40",
     "layer": "step_label"
    },
    {
-    "first_element_id": "step_detail_38",
+    "first_element_id": "step_label_cont_41",
+    "layer": "step_label_cont"
+   },
+   {
+    "first_element_id": "step_detail_42",
     "layer": "step_detail"
    },
    {
-    "first_element_id": "step_detail_cont_39",
+    "first_element_id": "step_detail_cont_43",
     "layer": "step_detail_cont"
    },
    {
-    "first_element_id": "legend_label_67",
+    "first_element_id": "legend_label_73",
     "layer": "legend_label"
    },
    {
-    "first_element_id": "axis_xlabel_71",
+    "first_element_id": "axis_xlabel_77",
     "layer": "axis_xlabel"
    },
    {
-    "first_element_id": "axis_ylabel_72",
+    "first_element_id": "axis_ylabel_78",
     "layer": "axis_ylabel"
    },
    {
-    "first_element_id": "headline_value_93",
+    "first_element_id": "headline_value_98",
     "layer": "headline_value"
    },
    {
-    "first_element_id": "headline_label_94",
+    "first_element_id": "headline_label_99",
     "layer": "headline_label"
    },
    {
-    "first_element_id": "source_line_95",
+    "first_element_id": "source_line_100",
     "layer": "source_line"
    },
    {
-    "first_element_id": "export_note_96",
+    "first_element_id": "export_note_101",
     "layer": "export_note"
    },
    {
-    "first_element_id": "chart_axes_70",
+    "first_element_id": "chart_axes_76",
     "layer": "chart_axes"
    },
    {
@@ -384,10 +388,6 @@
    {
     "first_element_id": "P3_bar_0_0",
     "layer": "P3_bar_0"
-   },
-   {
-    "first_element_id": "P3_bar_1_0",
-    "layer": "P3_bar_1"
    }
   ],
   "path": "figure.svg",
@@ -462,9 +462,9 @@
   {
    "bbox_pt": [
     14.34,
-    95.59,
-    35.28,
-    8.21
+    105.71,
+    39.12,
+    9.15
    ],
    "element_id": "para_12",
    "evidence": [
@@ -485,9 +485,9 @@
   {
    "bbox_pt": [
     14.34,
-    105.57,
-    51.18,
-    8.21
+    116.84,
+    56.44,
+    9.15
    ],
    "element_id": "para_cont_13",
    "evidence": [
@@ -508,9 +508,9 @@
   {
    "bbox_pt": [
     14.34,
-    115.55,
-    50.7,
-    8.21
+    127.96,
+    56.2,
+    9.15
    ],
    "element_id": "para_cont_14",
    "evidence": [
@@ -531,9 +531,9 @@
   {
    "bbox_pt": [
     14.34,
-    125.52,
-    50.94,
-    8.21
+    139.09,
+    56.92,
+    9.15
    ],
    "element_id": "para_cont_15",
    "evidence": [
@@ -554,9 +554,9 @@
   {
    "bbox_pt": [
     14.34,
-    135.5,
-    49.92,
-    8.21
+    150.22,
+    54.96,
+    9.15
    ],
    "element_id": "para_cont_16",
    "evidence": [
@@ -577,9 +577,9 @@
   {
    "bbox_pt": [
     14.34,
-    145.48,
-    72.78,
-    8.21
+    161.34,
+    47.32,
+    9.15
    ],
    "element_id": "para_cont_17",
    "evidence": [
@@ -595,14 +595,14 @@
      "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
     }
    ],
-   "text": "coniferous stands"
+   "text": "coniferous"
   },
   {
    "bbox_pt": [
     14.34,
-    155.46,
-    42.78,
-    8.21
+    172.47,
+    62.44,
+    9.15
    ],
    "element_id": "para_cont_18",
    "evidence": [
@@ -618,14 +618,14 @@
      "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
     }
    ],
-   "text": "across soil"
+   "text": "stands across"
   },
   {
    "bbox_pt": [
     14.34,
-    165.44,
-    63.9,
-    8.21
+    183.6,
+    49.68,
+    9.15
    ],
    "element_id": "para_cont_19",
    "evidence": [
@@ -641,16 +641,39 @@
      "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
     }
    ],
-   "text": "depths remains"
+   "text": "soil depths"
   },
   {
    "bbox_pt": [
     14.34,
-    175.42,
-    48.06,
-    8.21
+    194.72,
+    36.76,
+    9.15
    ],
    "element_id": "para_cont_20",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "remains"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    205.85,
+    53.08,
+    9.15
+   ],
+   "element_id": "para_cont_21",
    "evidence": [
     "E02"
    ],
@@ -673,7 +696,7 @@
     10.56,
     7.6
    ],
-   "element_id": "stat_value_26",
+   "element_id": "stat_value_29",
    "evidence": [
     "E09"
    ],
@@ -696,7 +719,7 @@
     12.72,
     5.33
    ],
-   "element_id": "stat_label_27",
+   "element_id": "stat_label_30",
    "evidence": [],
    "kind": "stat_label",
    "panel": "P1",
@@ -709,7 +732,7 @@
     3.6,
     5.4
    ],
-   "element_id": "panel_num_31",
+   "element_id": "panel_num_34",
    "evidence": [],
    "kind": "panel_num",
    "panel": "P2",
@@ -722,7 +745,7 @@
     36.55,
     6.1
    ],
-   "element_id": "panel_header_32",
+   "element_id": "panel_header_35",
    "evidence": [],
    "kind": "panel_header",
    "panel": "P2",
@@ -731,11 +754,11 @@
   {
    "bbox_pt": [
     103.33,
-    75.32,
-    3.6,
-    5.0
+    66.28,
+    4.32,
+    6.3
    ],
-   "element_id": "step_num_36",
+   "element_id": "step_num_39",
    "evidence": [],
    "kind": "step_num",
    "panel": "P2",
@@ -743,25 +766,38 @@
   },
   {
    "bbox_pt": [
-    107.73,
-    76.57,
-    59.52,
-    5.04
+    109.89,
+    68.76,
+    70.32,
+    6.63
    ],
-   "element_id": "step_label_37",
+   "element_id": "step_label_40",
    "evidence": [],
    "kind": "step_label",
    "panel": "P2",
-   "text": "Compiled plot-level…"
+   "text": "Compiled plot-level"
   },
   {
    "bbox_pt": [
-    107.73,
-    83.89,
-    70.92,
-    6.29
+    109.89,
+    76.71,
+    53.76,
+    6.6
    ],
-   "element_id": "step_detail_38",
+   "element_id": "step_label_cont_41",
+   "evidence": [],
+   "kind": "step_label_cont",
+   "panel": "P2",
+   "text": "measurements"
+  },
+  {
+   "bbox_pt": [
+    109.89,
+    85.69,
+    62.55,
+    5.6
+   ],
+   "element_id": "step_detail_42",
    "evidence": [
     "E06"
    ],
@@ -779,12 +815,12 @@
   },
   {
    "bbox_pt": [
-    107.73,
-    91.46,
-    73.17,
-    6.29
+    109.89,
+    92.52,
+    64.31,
+    5.6
    ],
-   "element_id": "step_detail_cont_39",
+   "element_id": "step_detail_cont_43",
    "evidence": [
     "E06"
    ],
@@ -802,12 +838,12 @@
   },
   {
    "bbox_pt": [
-    107.73,
-    99.02,
-    48.48,
-    6.29
+    109.89,
+    99.35,
+    43.2,
+    5.6
    ],
-   "element_id": "step_detail_cont_40",
+   "element_id": "step_detail_cont_44",
    "evidence": [
     "E06"
    ],
@@ -826,11 +862,11 @@
   {
    "bbox_pt": [
     103.33,
-    117.91,
-    4.08,
-    5.68
+    116.8,
+    4.32,
+    6.3
    ],
-   "element_id": "step_num_44",
+   "element_id": "step_num_48",
    "evidence": [],
    "kind": "step_num",
    "panel": "P2",
@@ -838,25 +874,38 @@
   },
   {
    "bbox_pt": [
-    107.73,
-    119.83,
-    83.52,
-    5.99
+    109.89,
+    119.28,
+    61.92,
+    6.63
    ],
-   "element_id": "step_label_45",
+   "element_id": "step_label_49",
    "evidence": [],
    "kind": "step_label",
    "panel": "P2",
-   "text": "Extracted topsoil carbon"
+   "text": "Extracted topsoil"
   },
   {
    "bbox_pt": [
-    107.73,
-    128.15,
-    64.33,
-    6.29
+    109.89,
+    127.2,
+    24.96,
+    6.63
    ],
-   "element_id": "step_detail_46",
+   "element_id": "step_label_cont_50",
+   "evidence": [],
+   "kind": "step_label_cont",
+   "panel": "P2",
+   "text": "carbon"
+  },
+  {
+   "bbox_pt": [
+    109.89,
+    136.21,
+    77.58,
+    5.6
+   ],
+   "element_id": "step_detail_51",
    "evidence": [
     "E06"
    ],
@@ -870,16 +919,16 @@
      "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
     }
    ],
-   "text": "We extracted topsoil"
+   "text": "We extracted topsoil carbon"
   },
   {
    "bbox_pt": [
-    107.73,
-    135.72,
-    75.12,
-    6.29
+    109.89,
+    143.04,
+    57.84,
+    5.6
    ],
-   "element_id": "step_detail_cont_47",
+   "element_id": "step_detail_cont_52",
    "evidence": [
     "E06"
    ],
@@ -893,16 +942,16 @@
      "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
     }
    ],
-   "text": "carbon stock, stand age"
+   "text": "stock, stand age and"
   },
   {
    "bbox_pt": [
-    107.73,
-    143.28,
-    49.94,
-    6.29
+    109.89,
+    149.87,
+    73.72,
+    5.6
    ],
-   "element_id": "step_detail_cont_48",
+   "element_id": "step_detail_cont_53",
    "evidence": [
     "E06"
    ],
@@ -916,16 +965,16 @@
      "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
     }
    ],
-   "text": "and mycorrhizal"
+   "text": "mycorrhizal association for"
   },
   {
    "bbox_pt": [
-    107.73,
-    150.85,
-    78.24,
-    6.29
+    109.89,
+    156.7,
+    27.36,
+    5.6
    ],
-   "element_id": "step_detail_cont_49",
+   "element_id": "step_detail_cont_54",
    "evidence": [
     "E06"
    ],
@@ -939,16 +988,16 @@
      "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
     }
    ],
-   "text": "association for each plot."
+   "text": "each plot."
   },
   {
    "bbox_pt": [
     103.33,
-    169.83,
-    3.6,
-    5.4
+    174.31,
+    4.32,
+    6.3
    ],
-   "element_id": "step_num_53",
+   "element_id": "step_num_58",
    "evidence": [],
    "kind": "step_num",
    "panel": "P2",
@@ -956,25 +1005,38 @@
   },
   {
    "bbox_pt": [
-    107.73,
-    171.53,
-    82.8,
-    5.7
+    109.89,
+    176.8,
+    66.0,
+    6.63
    ],
-   "element_id": "step_label_54",
+   "element_id": "step_label_59",
    "evidence": [],
    "kind": "step_label",
    "panel": "P2",
-   "text": "Compared species groups"
+   "text": "Compared species"
   },
   {
    "bbox_pt": [
-    107.73,
-    179.55,
-    68.62,
-    6.29
+    109.89,
+    184.75,
+    25.2,
+    6.6
    ],
-   "element_id": "step_detail_55",
+   "element_id": "step_label_cont_60",
+   "evidence": [],
+   "kind": "step_label_cont",
+   "panel": "P2",
+   "text": "groups"
+  },
+  {
+   "bbox_pt": [
+    109.89,
+    193.73,
+    81.03,
+    5.6
+   ],
+   "element_id": "step_detail_61",
    "evidence": [
     "E06"
    ],
@@ -988,16 +1050,16 @@
      "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
     }
    ],
-   "text": "We compared species"
+   "text": "We compared species groups"
   },
   {
    "bbox_pt": [
-    107.73,
-    187.12,
-    83.14,
-    6.29
+    109.89,
+    200.56,
+    65.52,
+    5.6
    ],
-   "element_id": "step_detail_cont_56",
+   "element_id": "step_detail_cont_62",
    "evidence": [
     "E06"
    ],
@@ -1011,16 +1073,16 @@
      "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
     }
    ],
-   "text": "groups with a linear model"
+   "text": "with a linear model that"
   },
   {
    "bbox_pt": [
-    107.73,
-    194.68,
-    78.98,
-    6.29
+    109.89,
+    207.39,
+    57.4,
+    5.6
    ],
-   "element_id": "step_detail_cont_57",
+   "element_id": "step_detail_cont_63",
    "evidence": [
     "E06"
    ],
@@ -1034,16 +1096,16 @@
      "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
     }
    ],
-   "text": "that included mycorrhizal"
+   "text": "included mycorrhizal"
   },
   {
    "bbox_pt": [
-    107.73,
-    202.25,
-    79.78,
-    6.29
+    109.89,
+    214.22,
+    70.44,
+    5.6
    ],
-   "element_id": "step_detail_cont_58",
+   "element_id": "step_detail_cont_64",
    "evidence": [
     "E06"
    ],
@@ -1061,12 +1123,12 @@
   },
   {
    "bbox_pt": [
-    107.73,
-    209.81,
-    19.59,
-    6.29
+    109.89,
+    221.05,
+    17.25,
+    5.6
    ],
-   "element_id": "step_detail_cont_59",
+   "element_id": "step_detail_cont_65",
    "evidence": [
     "E06"
    ],
@@ -1089,7 +1151,7 @@
     3.6,
     5.4
    ],
-   "element_id": "panel_num_63",
+   "element_id": "panel_num_69",
    "evidence": [],
    "kind": "panel_num",
    "panel": "P3",
@@ -1102,7 +1164,7 @@
     39.79,
     6.1
    ],
-   "element_id": "panel_header_64",
+   "element_id": "panel_header_70",
    "evidence": [],
    "kind": "panel_header",
    "panel": "P3",
@@ -1115,7 +1177,7 @@
     7.68,
     5.0
    ],
-   "element_id": "legend_label_67",
+   "element_id": "legend_label_73",
    "evidence": [],
    "kind": "legend_label",
    "panel": null,
@@ -1128,7 +1190,7 @@
     11.04,
     5.0
    ],
-   "element_id": "legend_label_69",
+   "element_id": "legend_label_75",
    "evidence": [],
    "kind": "legend_label",
    "panel": null,
@@ -1139,9 +1201,9 @@
     217.02,
     77.26,
     108.43,
-    145.14
+    143.94
    ],
-   "element_id": "chart_axes_70",
+   "element_id": "chart_axes_76",
    "evidence": [],
    "kind": "chart_axes",
    "panel": "P3",
@@ -1154,7 +1216,7 @@
     35.65,
     5.04
    ],
-   "element_id": "axis_xlabel_71",
+   "element_id": "axis_xlabel_77",
    "evidence": [],
    "kind": "axis_xlabel",
    "panel": "P3",
@@ -1163,11 +1225,11 @@
   {
    "bbox_pt": [
     202.7,
-    140.47,
+    139.87,
     5.04,
     18.72
    ],
-   "element_id": "axis_ylabel_72",
+   "element_id": "axis_ylabel_78",
    "evidence": [],
    "kind": "axis_ylabel",
    "panel": "P3",
@@ -1180,7 +1242,7 @@
     3.6,
     5.4
    ],
-   "element_id": "panel_num_76",
+   "element_id": "panel_num_82",
    "evidence": [],
    "kind": "panel_num",
    "panel": "P4",
@@ -1193,7 +1255,7 @@
     43.7,
     6.1
    ],
-   "element_id": "panel_header_77",
+   "element_id": "panel_header_83",
    "evidence": [],
    "kind": "panel_header",
    "panel": "P4",
@@ -1202,11 +1264,11 @@
   {
    "bbox_pt": [
     338.84,
-    67.86,
-    76.56,
-    8.83
+    67.84,
+    72.96,
+    8.52
    ],
-   "element_id": "para_79",
+   "element_id": "para_85",
    "evidence": [
     "E07"
    ],
@@ -1225,11 +1287,11 @@
   {
    "bbox_pt": [
     338.84,
-    78.6,
-    56.01,
-    8.83
+    78.23,
+    52.89,
+    8.52
    ],
-   "element_id": "para_cont_80",
+   "element_id": "para_cont_86",
    "evidence": [
     "E07"
    ],
@@ -1248,147 +1310,9 @@
   {
    "bbox_pt": [
     338.84,
-    89.34,
-    67.2,
-    8.83
-   ],
-   "element_id": "para_cont_81",
-   "evidence": [
-    "E07"
-   ],
-   "kind": "para_cont",
-   "panel": "P4",
-   "source": [
-    {
-     "file": "paper.md",
-     "id": "E07",
-     "locator": "p.1",
-     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
-    }
-   ],
-   "text": "carbon storage"
-  },
-  {
-   "bbox_pt": [
-    338.84,
-    100.07,
-    66.28,
-    8.83
-   ],
-   "element_id": "para_cont_82",
-   "evidence": [
-    "E07"
-   ],
-   "kind": "para_cont",
-   "panel": "P4",
-   "source": [
-    {
-     "file": "paper.md",
-     "id": "E07",
-     "locator": "p.1",
-     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
-    }
-   ],
-   "text": "by roughly one"
-  },
-  {
-   "bbox_pt": [
-    338.84,
-    110.81,
-    58.65,
-    8.83
-   ],
-   "element_id": "para_cont_83",
-   "evidence": [
-    "E07"
-   ],
-   "kind": "para_cont",
-   "panel": "P4",
-   "source": [
-    {
-     "file": "paper.md",
-     "id": "E07",
-     "locator": "p.1",
-     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
-    }
-   ],
-   "text": "fifth, which is"
-  },
-  {
-   "bbox_pt": [
-    338.84,
-    121.54,
-    70.41,
-    8.83
-   ],
-   "element_id": "para_cont_84",
-   "evidence": [
-    "E07"
-   ],
-   "kind": "para_cont",
-   "panel": "P4",
-   "source": [
-    {
-     "file": "paper.md",
-     "id": "E07",
-     "locator": "p.1",
-     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
-    }
-   ],
-   "text": "large enough to"
-  },
-  {
-   "bbox_pt": [
-    338.84,
-    132.28,
-    45.6,
-    8.83
-   ],
-   "element_id": "para_cont_85",
-   "evidence": [
-    "E07"
-   ],
-   "kind": "para_cont",
-   "panel": "P4",
-   "source": [
-    {
-     "file": "paper.md",
-     "id": "E07",
-     "locator": "p.1",
-     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
-    }
-   ],
-   "text": "matter for"
-  },
-  {
-   "bbox_pt": [
-    338.84,
-    143.02,
-    77.04,
-    8.83
-   ],
-   "element_id": "para_cont_86",
-   "evidence": [
-    "E07"
-   ],
-   "kind": "para_cont",
-   "panel": "P4",
-   "source": [
-    {
-     "file": "paper.md",
-     "id": "E07",
-     "locator": "p.1",
-     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
-    }
-   ],
-   "text": "management but"
-  },
-  {
-   "bbox_pt": [
-    338.84,
-    153.75,
-    59.52,
-    8.83
+    88.61,
+    75.84,
+    8.52
    ],
    "element_id": "para_cont_87",
    "evidence": [
@@ -1404,16 +1328,131 @@
      "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
     }
    ],
-   "text": "small enough"
+   "text": "carbon storage by"
   },
   {
    "bbox_pt": [
     338.84,
-    164.49,
-    60.48,
-    8.83
+    98.99,
+    71.66,
+    8.52
    ],
    "element_id": "para_cont_88",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "roughly one fifth,"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    109.37,
+    57.69,
+    8.52
+   ],
+   "element_id": "para_cont_89",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "which is large"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    119.75,
+    73.68,
+    8.52
+   ],
+   "element_id": "para_cont_90",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "enough to matter"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    130.14,
+    70.08,
+    8.52
+   ],
+   "element_id": "para_cont_91",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "for management"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    140.52,
+    72.96,
+    8.52
+   ],
+   "element_id": "para_cont_92",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "but small enough"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    150.9,
+    56.64,
+    8.52
+   ],
+   "element_id": "para_cont_93",
    "evidence": [
     "E07"
    ],
@@ -1432,11 +1471,11 @@
   {
    "bbox_pt": [
     338.84,
-    175.22,
-    59.52,
-    8.83
+    161.28,
+    56.16,
+    8.52
    ],
-   "element_id": "para_cont_89",
+   "element_id": "para_cont_94",
    "evidence": [
     "E07"
    ],
@@ -1455,11 +1494,11 @@
   {
    "bbox_pt": [
     338.84,
-    185.96,
-    39.12,
-    8.83
+    171.66,
+    37.2,
+    8.52
    ],
-   "element_id": "para_cont_90",
+   "element_id": "para_cont_95",
    "evidence": [
     "E07"
    ],
@@ -1478,11 +1517,11 @@
   {
    "bbox_pt": [
     338.84,
-    196.7,
-    44.68,
-    8.83
+    182.05,
+    42.29,
+    8.52
    ],
-   "element_id": "para_cont_91",
+   "element_id": "para_cont_96",
    "evidence": [
     "E07"
    ],
@@ -1505,7 +1544,7 @@
     15.36,
     11.04
    ],
-   "element_id": "headline_value_93",
+   "element_id": "headline_value_98",
    "evidence": [],
    "kind": "headline_value",
    "panel": "P4",
@@ -1518,7 +1557,7 @@
     55.81,
     5.33
    ],
-   "element_id": "headline_label_94",
+   "element_id": "headline_label_99",
    "evidence": [],
    "kind": "headline_label",
    "panel": "P4",
@@ -1531,7 +1570,7 @@
     108.15,
     5.04
    ],
-   "element_id": "source_line_95",
+   "element_id": "source_line_100",
    "evidence": [],
    "kind": "source_line",
    "panel": null,
@@ -1544,7 +1583,7 @@
     242.73,
     5.04
    ],
-   "element_id": "export_note_96",
+   "element_id": "export_note_101",
    "evidence": [],
    "kind": "export_note",
    "panel": null,
@@ -1663,16 +1702,16 @@
   "runs": 2,
   "sha256": {
    "pdf": {
-    "run1": "385024df71eea66c",
-    "run2": "385024df71eea66c"
+    "run1": "c2a268c9dc759785",
+    "run2": "c2a268c9dc759785"
    },
    "png": {
-    "run1": "49e8252e21e03d01",
-    "run2": "49e8252e21e03d01"
+    "run1": "9697a9c2b75ac522",
+    "run2": "9697a9c2b75ac522"
    },
    "svg": {
-    "run1": "0bdd1633be4893e7",
-    "run2": "0bdd1633be4893e7"
+    "run1": "d42c0b5f2112529d",
+    "run2": "d42c0b5f2112529d"
    }
   },
   "structure_stable": true

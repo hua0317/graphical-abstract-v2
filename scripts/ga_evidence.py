@@ -32,6 +32,13 @@ RELATION_VERBS = {
     "associate": "~", "associated": "~", "correlate": "~", "correlates": "~",
     "correlated": "~", "predict": "~", "predicts": "~", "mediate": "~",
     "mediates": "~", "mediated": "~",
+    "protect": "+", "protects": "+", "protected": "+",
+    "raise": "+", "raises": "+", "raising": "+", "raised": "+",
+    "improve": "+", "improves": "+", "improved": "+",
+    "boost": "+", "boosts": "+", "boosted": "+",
+    "lower": "-", "lowers": "-", "lowered": "-",
+    "mitigate": "-", "mitigates": "-", "mitigated": "-",
+    "accumulate": "->", "accumulates": "->", "accumulated": "->",
 }
 _VERB_RE = re.compile(r"\b(" + "|".join(sorted(RELATION_VERBS, key=len, reverse=True)) + r")\b", re.I)
 
@@ -171,6 +178,53 @@ def number_refs(ev, raw):
     return out
 
 
+CHAIN_SPLIT = re.compile(r",\s*|\s+(?:which|that|thereby|thus|then|and|so)\s+", re.I)
+_CONNECTIVE = re.compile(r"^(?:which|that|thereby|thus|then|and|but|it|this|these|they|so)$", re.I)
+_RELATIVE = re.compile(r"^(?:which|that)$", re.I)
+
+
+def _chain_relations(sentence, eid, limit=6):
+    """A caption is one sentence that describes a chain, not one edge.
+
+    "A increases B, which protects C and reduces D" is four nodes and three
+    edges; mining only the first verb throws away the mechanism.
+    """
+    out, prev, subj = [], None, None
+    for part in CHAIN_SPLIT.split(sentence):
+        part = part.strip(" ,;:()[]")
+        if len(part) < 6:
+            continue
+        m = _VERB_RE.search(part)
+        if not m:
+            # a noun phrase can still extend the previous target ("... and erosion")
+            continue
+        verb = m.group(1)
+        left = part[:m.start()].strip(" ,;:()[]")
+        right = part[m.end():].strip(" ,;:()[]")
+        if left and not _CONNECTIVE.match(left):
+            src = _tail_phrase(left)
+            subj = src
+        elif left and _RELATIVE.match(left) and prev:
+            # "B, which protects C": the relative clause takes B as its subject
+            src = prev
+            subj = prev
+        elif prev:
+            # "... and reduces D": the second verb keeps the same subject
+            src = subj or prev
+        else:
+            continue
+        tgt = _head_phrase(right).strip(u" .,;:。，")
+        if len(src) < 3 or len(tgt) < 3 or src.lower() == tgt.lower():
+            continue
+        out.append({"source": src, "target": tgt, "verb": verb,
+                    "sign": RELATION_VERBS.get(verb.lower(), "->"),
+                    "evidence": [eid], "sentence": clip(sentence, 240)})
+        prev = tgt
+        if len(out) >= limit:
+            break
+    return out
+
+
 def relations(ev, limit=12):
     """Signed subject-verb-object candidates mined from captions and abstract."""
     out = []
@@ -179,6 +233,12 @@ def relations(ev, limit=12):
             continue
         txt = it["quote"]
         for s in sentences(txt):
+            if it["kind"] == "caption":
+                got = _chain_relations(s, it["id"], limit=limit - len(out))
+                out.extend(got)
+                if len(out) >= limit:
+                    return out[:limit]
+                continue
             m = _VERB_RE.search(s)
             if not m:
                 continue

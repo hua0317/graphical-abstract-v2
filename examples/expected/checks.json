@@ -20,13 +20,13 @@
   },
   {
    "check": "pdf_fonts_embedded",
-   "detail": "6 embedded font stream(s); 3 face(s): CPUQYB+DejaVuSans, GAUZHA+DejaVuSans, GPSRVJ+DejaVuSans-Bold",
+   "detail": "8 embedded font stream(s); 4 face(s): CPUQYB+DejaVuSans, DEPXYQ+DejaVuSans-Bold, GAUZHA+DejaVuSans, HJLGLF+MicrosoftYaHei",
    "ok": true,
    "severity": "info"
   },
   {
    "check": "svg_text_live",
-   "detail": "71 <text> elements (editable), 150 <g> groups, 0 raster <image>",
+   "detail": "74 <text> elements (editable), 155 <g> groups, 0 raster <image>",
    "ok": true,
    "severity": "info"
   },
@@ -38,13 +38,13 @@
   },
   {
    "check": "svg_font_declared",
-   "detail": "font-family declarations: 'DejaVu Sans', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif",
+   "detail": "font-family declarations: 'DejaVu Sans', 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', 'Arial', sans-serif",
    "ok": true,
    "severity": "info"
   },
   {
    "check": "pdf_text_roundtrip",
-   "detail": "12/13 labels recovered from the exported PDF via pdftotext (92%)",
+   "detail": "11/13 labels recovered from the exported PDF via pdftotext (85%)",
    "ok": true,
    "severity": "info"
   },
@@ -116,25 +116,25 @@
   },
   {
    "check": "file_svg",
-   "detail": "figure.svg, 38201 bytes, sha256 0bdd1633be48",
+   "detail": "figure.svg, 37754 bytes, sha256 d42c0b5f2112",
    "ok": true,
    "severity": "info"
   },
   {
    "check": "file_pdf",
-   "detail": "figure.pdf, 44258 bytes, sha256 385024df71ee",
+   "detail": "figure.pdf, 43862 bytes, sha256 c2a268c9dc75",
    "ok": true,
    "severity": "info"
   },
   {
    "check": "file_png",
-   "detail": "figure.png, 242332 bytes, sha256 49e8252e21e0",
+   "detail": "figure.png, 247507 bytes, sha256 9697a9c2b75a",
    "ok": true,
    "severity": "info"
   },
   {
    "check": "file_gray",
-   "detail": "figure_gray.png, 117111 bytes, sha256 abf30c79cf8e",
+   "detail": "figure_gray.png, 119390 bytes, sha256 23bf2de09e7d",
    "ok": true,
    "severity": "info"
   }

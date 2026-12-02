@@ -310,6 +310,15 @@ def cmd_run(args):
         if not plan.get("panels"):
             status = "UNDETERMINABLE"
             reason = "no panels could be derived from the material"
+        if status == "OK" and material.get("tables"):
+            res = next((pp for pp in plan.get("panels", [])
+                        if pp.get("role") == "results"), None)
+            if res is not None and not (res.get("chart") or {}).get("data"):
+                # a table arrived but carried no plottable column: the panel now
+                # quotes a number from the text, which is a downgrade, not a chart
+                status = "PARTIAL"
+                reason = ("the data file has no numeric column that supports a chart; "
+                          "the results panel reports a quoted value instead")
 
     summary = "%s | %d panels: %s" % (
         (plan.get("meta", {}).get("title") or "")[:80],
@@ -564,8 +573,19 @@ def main(argv=None):
             return 2
         with open(plan_path, "r", encoding="utf-8") as fh:
             plan = json.load(fh)
-        material = ga_ingest.ingest(args.input, args.work)
-        brief = ga_plan.load_case(args.input)
+        indir = args.input
+        if not indir:
+            # the case directory is recorded by the run that produced this workdir,
+            # so a bare `verify --work` still has something to re-read the table from
+            mat_path = os.path.join(args.work, "material.json")
+            if os.path.isfile(mat_path):
+                with open(mat_path, "r", encoding="utf-8") as fh:
+                    indir = (json.load(fh) or {}).get("input_dir")
+        if not indir or not os.path.isdir(indir):
+            print(json.dumps({"error": "cannot locate the case directory; pass --input"}))
+            return 2
+        material = ga_ingest.ingest(indir, args.work)
+        brief = ga_plan.load_case(indir)
         ev = ga_evidence.build(material, brief.get("instruction", "") + "\n"
                                + brief.get("task_md", ""), brief)
         import tempfile

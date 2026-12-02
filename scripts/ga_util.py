@@ -145,11 +145,23 @@ def clip(s, n):
 
 
 # closing punctuation that must not start a line
-CLOSE_PUNCT = u"\u3002\uff0c\u3001\uff1b\uff1a\uff01\uff1f\uff09\u3011\u300b\u300d\u300f"
-CLOSE_PUNCT += u"%,.;:!?)]\u2019\u201d"
+FULLWIDTH_CLOSE = u"\u3002\uff0c\u3001\uff1b\uff1a\uff01\uff1f\uff09\u3011\u300b\u300d\u300f"
+HALF_CLOSE = u"%,.;:!?)]\u2019\u201d"
+CLOSE_PUNCT = FULLWIDTH_CLOSE + HALF_CLOSE
 
 
-def _hang_punctuation(lines, width_pt, measure):
+def hang_slack(mark, measure, em=None):
+    """Space a closing mark is allowed to hang into the margin, in points.
+
+    A full-width CJK mark occupies exactly one em, so its width is taken from the
+    caller's em instead of asking a Latin face for a glyph it does not have.
+    """
+    if any(ch in FULLWIDTH_CLOSE for ch in mark):
+        return (em or 6.0) + 0.2
+    return (measure(mark) if measure else 0.0) + 0.2
+
+
+def _hang_punctuation(lines, width_pt, measure, em=None):
     """Pull a leading closing mark back onto the previous line.
 
     A stray "。" alone on a line is the most visible typesetting defect in CJK
@@ -162,8 +174,8 @@ def _hang_punctuation(lines, width_pt, measure):
             while k < len(ln) and ln[k] in CLOSE_PUNCT:
                 k += 1
             merged = out[-1] + ln[:k]
-            # one full-width mark of slack: the mark may hang into the margin
-            if measure(merged) <= width_pt + (measure(u"\u3002") or 6.0) + 0.4:
+            # one mark of slack: the mark may hang into the margin
+            if measure(merged) <= width_pt + hang_slack(ln[:k], measure, em) + 0.4:
                 out[-1] = merged
                 ln = ln[k:]
                 if not ln.strip():
@@ -172,11 +184,28 @@ def _hang_punctuation(lines, width_pt, measure):
     return out
 
 
-def wrap(text, width_pt, measure, max_lines=None, ellipsis=u"\u2026"):
+def _avoid_widow(lines):
+    """Never leave one or two characters alone on the last line.
+
+    CJK breaks per character, so a paragraph can end with "\u8bba\u3002" on a line of
+    its own. Pulling a character down from the line above is what a typesetter
+    does; a three-character tail reads as a line, a two-character tail reads as
+    a mistake.
+    """
+    if len(lines) < 2 or not lines[-1] or not has_cjk(lines[-1]):
+        return lines
+    while len(lines[-1]) < 3 and len(lines[-2]) >= 4:
+        lines[-1] = lines[-2][-1] + lines[-1]
+        lines[-2] = lines[-2][:-1].rstrip()
+    return [l for l in lines if l.strip()]
+
+
+def wrap(text, width_pt, measure, max_lines=None, ellipsis=u"\u2026", em=None):
     """Greedy wrap using a caller supplied width measurer.
 
     ``measure(s)`` returns the rendered width in points for a run of text.
-    CJK runs are broken per character, Latin runs per word.
+    CJK runs are broken per character, Latin runs per word. ``em`` is the type
+    size in points, used to price hanging punctuation without a font query.
     """
     text = norm_ws(text)
     if not text:
@@ -210,7 +239,8 @@ def wrap(text, width_pt, measure, max_lines=None, ellipsis=u"\u2026"):
     if cur.strip():
         lines.append(cur.rstrip())
     lines = [l for l in lines if l.strip()]
-    lines = _hang_punctuation(lines, width_pt, measure)
+    lines = _hang_punctuation(lines, width_pt, measure, em)
+    lines = _avoid_widow(lines)
     if max_lines and len(lines) > max_lines:
         kept = lines[:max_lines]
         last = kept[-1]

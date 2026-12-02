@@ -1,7 +1,8 @@
 # Self-audit
 
-Defects found by running the skill against five cases (English PDF, English manuscript + CSV,
-Chinese text + CSV, pathway-caption case, and four malformed inputs) and fixing them. Each row is a
+Defects found by running the skill against nine cases (English PDF, English manuscript + CSV,
+Chinese text + CSV, a Chinese DOCX, a mechanism-caption case, a 600 x 400 canvas, and four
+malformed inputs) and fixing them. Each row is a
 defect that was **visible in a delivered artefact**, not a hypothetical.
 
 | # | symptom | root cause | fix | proof |
@@ -24,19 +25,34 @@ defect that was **visible in a delivered artefact**, not a hypothetical.
 | 16 | conclusion panel started with "：" | the lead-in regex was written through a heredoc and lost its full-width colon | the pattern is written with literal characters and covers both scripts | `case_zh` |
 | 17 | coverage warned on a headline that came from the data file | the check required an evidence id for a number that is recomputed | a chart computed from a case data file counts as sourced | `case_csv` → 23/23 |
 | 18 | 2 of 3 method steps had no evidence id | the section was one evidence item; later sentences of it live past the quote | steps fall back to the section's own evidence id | `case_csv` → 23/23 |
+| 19 | every English case logged three "Glyph 12290 missing from DejaVu Sans" warnings | the hanging-punctuation slack measured a full-width "。" even on a Latin line | a full-width mark is priced at exactly one em; a half-width one is measured | `case_demo` render log is clean |
+| 20 | Chinese Methods section collapsed into one card holding three actions | Chinese prose packs "汇总…，提取…，并以…比较…" into a single sentence, and steps were sentence-based | when the section yields fewer than two sentences, it is split at commas into clauses that carry a verb (整合数据 / 提取指标 / 组间比较) | `zh_md` → 3 cards |
+| 21 | Chinese text crossed the panel rule (3 elements "outside P1/P4") | hanging a closing mark one em into the margin was not budgeted for in the wrap width | CJK paragraphs wrap one em short, so a hung mark lands inside the frame | `zh_md` → `text_inside_panels` passes |
+| 22 | a paragraph ended with "论。" alone on a line | per-character CJK breaking leaves one or two characters on the last line | a tail shorter than three characters pulls a character down from the line above | `zh_md` problem and conclusion end on 3-character tails |
+| 23 | a two-line node label spilled out of its one-line box, so the next arrow sat on the text | node height was estimated from a single line | height = lines × size × 1.30 + 5.2, chosen from a type ladder; every node now carries the same colour chip instead of a 5 pt illustration | `mech` mechanism panel |
+| 24 | a skipped edge (node 2 → node 4) ran straight through the cards in between | the router only asked whether the target was below the source | only adjacent rows get a straight segment; a skip edge leaves through the left lane and re-enters at the target row | `mech` → no edge crosses a card |
+| 25 | a four-step caption produced one relation, so the panel fell back to APPROACH | one verb was mined per sentence, and `protect` / `raise` were missing from the verb table | captions are split into an action chain at commas and relative pronouns; a `which` clause takes the previous target as its subject | `mech` → 5 nodes, 4 edges, MECHANISM header |
+| 26 | the KEY RESULT panel printed "48" twice, one copy on top of the other | badges and metrics both derived from the same number, and a badge drew value and label at the same baseline | metrics suppress badges; a badge is one line (value, then label); a single metric is set large and optically centred | `badcsv` before/after |
+| 27 | a CSV with no numeric column still reported `OK` | status only asked whether a data file existed | a table that cannot carry a chart downgrades the status to `PARTIAL`, with the reason naming the missing numeric column | `badcsv` → PARTIAL |
+| 28 | a case with text but no numbers left KEY RESULT holding "no plottable data was found" | an empty results panel was rendered as an apology | the panel now carries one result sentence with a number or a direction, set to fill the panel, with its evidence id | `mech` → "Hyphal length density increased six-fold…" |
+| 29 | `verify --work DIR` crashed with `TypeError: expected str, bytes or os.PathLike object, not NoneType` | the sub-command required `--input`, which its documented form omits | the case directory is recovered from `work/material.json` (`input_dir`); a bare `verify --work` now prints `"stable": true` | `verify --work r_demo/w` |
+| 30 | the step number "1" touched the first word of a two-line label | the label was indented by a fixed 7.6 pt regardless of numeral width | indent and wrap width are computed from the measured numeral at the chosen size | `case_demo` APPROACH cards |
+| 31 | the soil icon read as a smudge at 24 pt | the glyph was a tan bar with three dots and a green pill | redrawn as a three-horizon soil column with a seedling above it, at 34 pt | `case_demo` P1 |
+| 32 | a 43-character conclusion floated at the top of a tall panel | the type ladder stopped at 9.4 pt | the ladder starts from the panel width (cap 12 pt) and `_para_fill` picks the largest size that still fits | `zh_md` conclusion fills its panel |
+| 33 | a `.docx` manuscript would have been silently ignored, although SKILL.md and README list DOCX as an input | `.docx/.pptx` were classified as `office` but no branch ever read them | `office_text` reads `word/document.xml` (and `ppt/slides/*.xml`) straight from the zip, no third-party parser, paragraphs in document order | `docx_case` → title and three panels from `draft.docx` |
 
 ## Current state
 
 | case | input | status | checks |
 | --- | --- | --- | --- |
-| `test_in` | English paper, PDF only | OK | 23/23 |
-| `case_csv` | English paper + CSV with replicates | OK | 23/23 |
-| `case_zh` | Chinese manuscript + CSV | OK | 23/23 |
+| `en_pdf` | English paper, PDF with text layer | OK | 23/23 |
 | `examples/case_demo` | English manuscript + CSV (shipped) | OK | 23/23 |
-| `case_mech` | pathway-caption case | OK | 22/23 (one informational note) |
-| `ax/scanned` | scanned PDF, no text layer | UNDETERMINABLE | refused, with a reason |
-| `ax/badcol` | CSV whose columns cannot carry a chart | PARTIAL | no chart invented |
-| `ax/empty` | case with no document and no table | UNDETERMINABLE | refused, with a reason |
+| `zh_md` | Chinese manuscript + Chinese CSV | OK | 22/23 (one informational note: two distinct evidence ids cited) |
+| `docx_case` | Chinese manuscript as `.docx` + CSV | OK | 22/23 (same informational note) |
+| `mech` | mechanism-caption case, no table | OK | 23/23 |
+| `badcsv` | CSV whose columns cannot carry a chart | PARTIAL | 23/23, reason names the missing numeric column |
+| `scan` | scanned PDF, no text layer | UNDETERMINABLE | refused, with a reason |
+| `empty` | case with no document and no table | UNDETERMINABLE | refused, with a reason |
 
 ## Known limits (deliberately not fixed)
 

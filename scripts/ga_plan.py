@@ -230,6 +230,9 @@ SEC_METHOD = re.compile(u"^(?:materials? and methods?|methods?|methodology|exper
                         u"|\u6750\u6599\u4e0e\u65b9\u6cd5|\u6750\u6599\u548c\u65b9\u6cd5"
                         u"|\u7814\u7a76\u65b9\u6cd5|\u65b9\u6cd5|\u6570\u636e\u4e0e\u65b9\u6cd5"
                         u"|\u7814\u7a76\u533a\u4e0e\u65b9\u6cd5|\u6750\u6599\u4e0e\u65b9\u6cd5)", re.I)
+SEC_RESULT = re.compile(u"^(?:results?|findings|main results|key results"
+                        u"|\u7ed3\u679c|\u7814\u7a76\u7ed3\u679c|\u7ed3\u679c\u4e0e\u5206\u6790"
+                        u"|\u4e3b\u8981\u7ed3\u679c)", re.I)
 SEC_CONCL = re.compile(u"^(?:conclusions?|concluding|summary|significance|highlights"
                        u"|\u7ed3\u8bba|\u7ed3\u8bed|\u5c0f\u7ed3|\u8ba8\u8bba\u4e0e\u7ed3\u8bba"
                        u"|\u7ed3\u8bba\u4e0e\u5c55\u671b|\u4e3b\u8981\u7ed3\u8bba)", re.I)
@@ -307,6 +310,30 @@ def _pick_question(abstract, instruction, ev):
     return sents[0] if sents else ""
 
 
+def _results_note(material, ev):
+    """A results panel with no chart still says what was found, in one sentence.
+
+    Used only when the case ships no numeric table and the text reports no
+    extractable value: the panel then carries the finding, with its quote, rather
+    than an apology for the missing chart.
+    """
+    body = ""
+    for sec in material.get("sections", []):
+        if SEC_RESULT.match(_bare(sec["title"])):
+            body = _section_body(material, sec)
+            break
+    if not body:
+        return "", []
+    cands = [s for s in sentences(body) if 24 <= len(s) <= LIMITS["statement"]]
+    if not cands:
+        return "", []
+    key = [s for s in cands if re.search(
+        r"\d|increas|decreas|higher|lower|greater|reduc|promot"
+        u"|\u63d0\u9ad8|\u964d\u4f4e|\u589e\u52a0|\u51cf\u5c11|\u9ad8\u4e8e|\u4f4e\u4e8e|\u4fc3\u8fdb", s, re.I)]
+    s = (key or cands)[0]
+    return s, attach_evidence(s, ev)
+
+
 def _method_steps(material, abstract, instruction, ev):
     steps = []
     # 1. explicit steps in the case brief
@@ -337,6 +364,11 @@ def _method_steps(material, abstract, instruction, ev):
         picked = [s for s in pool if re.search(
             r"(?i)(synthes|compil|sampl|measur|assess|model|analys|analyz|collect|"
             r"extract|compar|test|quantif|estimat|digitiz|survey|review)", s)]
+    if len(picked) < 2 and body and _is_cjk(body):
+        # one long Chinese sentence: split it into its action clauses
+        clauses = _zh_clauses(body)
+        if len(clauses) >= 2:
+            picked = clauses[:4]
     if not picked:
         picked = pool[:2]
     for s in picked[:4]:
@@ -496,6 +528,34 @@ def _zh_label(sentence):
     return (body[:10] or s[:10])
 
 
+ZH_LEAD = re.compile(u"^(?:\u5e76\u4e14|\u5e76\u91c7\u7528|\u5e76\u7528\u4ee5|\u5e76|\u4e14|"
+                     u"\u540c\u65f6|\u7136\u540e|\u968f\u540e|\u6b64\u5916|\u6700\u540e|"
+                     u"\u9996\u5148|\u5176\u6b21|\u518d\u6b21|\u8fdb\u800c|\u4ece\u800c)")
+
+
+def _zh_clauses(sentence):
+    """Chinese methods often pack three actions into one sentence.
+
+    When the Methods section yields a single sentence, split it at the commas and
+    keep the clauses that carry an operative verb, so the panel still reads as
+    steps rather than one dense block.
+    """
+    out = []
+    for part in re.split(u"[\uff0c\uff1b]", norm_ws(sentence)):
+        part = ZH_LEAD.sub("", part.strip()).strip(u" \u3002")
+        if len(part) < 8:
+            continue
+        if not re.search(u"[\u4e00-\u9fff]", part):
+            continue
+        if _zh_label(part) == part[:10] and not re.search(
+                u"\u4e86|\u8fdb\u884c|\u91c7\u7528|\u4f7f\u7528|\u57fa\u4e8e|\u901a\u8fc7", part):
+            # no known verb and no verbal marker: likely a noun phrase
+            if len(part) < 14:
+                continue
+        out.append(part)
+    return out
+
+
 def _verb_label(sentence):
     """A handle for a method sentence: the operative verb plus its object."""
     if _is_cjk(sentence):
@@ -568,12 +628,20 @@ def infer_chart(material):
             continue
         num = _preferred(nums, ("mean", "value", "stock", "concentration", "carbon",
                                 "biomass", "rate", "yield", "content", "abundance",
-                                "effect", "growth", "score", "count"))
+                                "effect", "growth", "score", "count",
+                                u"\u542b\u91cf", u"\u6d53\u5ea6", u"\u50a8\u91cf",
+                                u"\u78b3", u"\u751f\u7269\u91cf", u"\u901f\u7387",
+                                u"\u4ea7\u91cf", u"\u5f97\u5206", u"\u6570\u91cf",
+                                u"\u5747\u503c", u"\u6307\u6570", u"\u4e30\u5ea6"))
         cat = None
         if cats:
             cat = _preferred(cats, ("group", "treatment", "type", "species", "site",
                                     "class", "category", "level", "condition", "dose",
-                                    "soil", "land", "region", "method"))
+                                    "soil", "land", "region", "method",
+                                    u"\u7ec4", u"\u5904\u7406", u"\u7c7b\u578b",
+                                    u"\u7269\u79cd", u"\u6837\u5730", u"\u7ad9\u70b9",
+                                    u"\u7c7b\u522b", u"\u7b49\u7ea7", u"\u533a\u57df",
+                                    u"\u65b9\u6cd5"))
         score = (2 if cat else 0) + min(num["n_numeric"], 50) / 50.0 + \
             (1 if t["n_rows"] > 20 else 0)
         if best is None or score > best[0]:
@@ -607,7 +675,8 @@ def infer_chart(material):
         if not c["numeric"]:
             continue
         nm = c["name"].lower()
-        if re.search(r"\b(se|sem|sd|std|stdev|ci|error)\b", nm):
+        if re.search(r"\b(se|sem|sd|std|stdev|ci|error)\b", nm) or \
+                re.search(u"\u6807\u51c6\u8bef|\u6807\u51c6\u5dee|\u8bef\u5dee", nm):
             spec["data"]["err"] = c["name"]
             spec["data"]["err_abs"] = True
             break
@@ -732,12 +801,16 @@ def autoplan(material, ev, brief):
     })
     panels.append(_method_or_mechanism(panels, material, ev, brief, steps, language))
     metrics = [] if chart else _metrics(ev)
+    note, note_ev = ("", [])
+    if not chart and not metrics:
+        note, note_ev = _results_note(material, ev)
     panels.append({
         "id": "P3", "role": "results", "header": PANEL_HEADINGS[language]["results"],
         "chart": chart or {},
         "metrics": metrics,
         "badges": _badges(ev, chart),
-        "note": "",
+        "note": note,
+        "evidence": note_ev,
     })
     panels.append({
         "id": "P4", "role": "conclusion", "header": PANEL_HEADINGS[language]["conclusion"],

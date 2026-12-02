@@ -7,9 +7,11 @@ record of what the case actually contains, so that later stages can quote it.
 from __future__ import print_function
 
 import csv
+import html
 import io
 import os
 import re
+import zipfile
 
 from ga_util import (clean_pdf_text, ensure_dir, has_cjk, norm_ws, read_text,
                      run, sentences, sha256_file, which, write_json)
@@ -41,6 +43,46 @@ def classify(path):
     if ext in (".docx", ".pptx", ".xlsx"):
         return "office"
     return "other"
+
+
+def office_text(path):
+    """Text of a .docx / .pptx without a third-party parser.
+
+    Both are zip containers of XML; a manuscript draft is read paragraph by
+    paragraph in document order, a deck slide by slide. Returns "" when the file
+    is not a readable OOXML package (an old .doc, a corrupt zip).
+    """
+    ext = os.path.splitext(path)[1].lower()
+    try:
+        with zipfile.ZipFile(path) as z:
+            if ext == ".docx":
+                part = "word/document.xml"
+                if part not in z.namelist():
+                    return ""
+                xml = z.read(part).decode("utf-8", "ignore")
+                blocks = re.split(r"</w:p>", xml)
+                paras = []
+                for b in blocks:
+                    txt = "".join(re.findall(r"<w:t[^>]*>(.*?)</w:t>", b, re.S))
+                    txt = html.unescape(txt)
+                    if txt.strip():
+                        paras.append(txt.strip())
+                return "\n\n".join(paras)
+            if ext == ".pptx":
+                names = sorted(n for n in z.namelist()
+                               if re.match(r"ppt/slides/slide\d+\.xml$", n))
+                out = []
+                for n in names:
+                    xml = z.read(n).decode("utf-8", "ignore")
+                    for b in re.split(r"</a:p>", xml):
+                        txt = "".join(re.findall(r"<a:t[^>]*>(.*?)</a:t>", b, re.S))
+                        txt = html.unescape(txt)
+                        if txt.strip():
+                            out.append(txt.strip())
+                return "\n\n".join(out)
+    except Exception:
+        return ""
+    return ""
 
 
 def inventory(indir):
@@ -622,6 +664,15 @@ def ingest(indir, workdir):
             if len(txt.strip()) > 80:
                 material["texts"].append({"file": f["rel"], "sha256": f["sha256"],
                                           "chars": len(txt), "text": txt[:60000]})
+        elif f["kind"] == "office" and f["bytes"] < (20 << 20):
+            txt = office_text(f["path"])
+            if len(txt.strip()) > 80:
+                material["texts"].append({"file": f["rel"], "sha256": f["sha256"],
+                                          "chars": len(txt), "text": txt[:60000]})
+            else:
+                material["notes"].append(
+                    "%s: no paragraph text could be read (legacy .doc or a "
+                    "presentation with text in images)" % f["rel"])
 
     # structure of the primary paper: the PDF with the most usable text wins,
     # and a plain text/markdown brief is treated as a one-page document when no
