@@ -522,7 +522,8 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["run", "build", "inspect", "extract", "plan",
                                         "env", "demo", "verify"])
-    ap.add_argument("--input", default=None, help="directory holding case.json/task.md + material")
+    ap.add_argument("--input", default=None,
+                    help="directory holding case.json/task.md + material (default /input)")
     ap.add_argument("--work", default="/app/work")
     ap.add_argument("--out", default="/app/output")
     ap.add_argument("--plan", default=None, help="use this plan.json instead of the auto plan")
