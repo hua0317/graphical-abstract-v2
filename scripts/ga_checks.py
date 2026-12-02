@@ -259,9 +259,9 @@ def check_colors(theme, model_series):
     prot = min_dist(lambda c: simulate(c, "protanopia"))
     gray = min_dist(lambda c: "#%02X%02X%02X" % tuple(
         [int(round(luminance(c) ** (1 / 2.2) * 255))] * 3))
-    out.append(_result("palette_colorblind", deut >= 8 and prot >= 8,
+    out.append(_result("palette_colorblind", deut >= 20 and prot >= 20,
                        "min CIE76 distance: normal %.1f, deuteranopia %.1f, protanopia %.1f "
-                       "(threshold 8)" % (normal, deut, prot)))
+                       "(threshold 20 CIE76)" % (normal, deut, prot)))
     out.append(_result("palette_grayscale", gray >= 5,
                        "min grayscale distance %.1f (threshold 5)" % gray,
                        severity="warn"))

@@ -26,7 +26,7 @@ passed 23 / failed 0 / warned 0 — ready: True
 - [ok] text_overlap: 0 significant text-text overlap(s)
 - [ok] evidence_coverage: 5/5 elements carry a resolvable evidence id (100%)
 - [ok] evidence_used: 4 distinct evidence ids cited of 16 available
-- [ok] palette_colorblind: min CIE76 distance: normal 120.2, deuteranopia 162.4, protanopia 152.3 (threshold 8)
+- [ok] palette_colorblind: min CIE76 distance: normal 120.2, deuteranopia 162.4, protanopia 152.3 (threshold 20 CIE76)
 - [ok] palette_grayscale: min grayscale distance 24.4 (threshold 5)
 - [ok] four_elements: panel roles in reading order: problem -> method -> results -> conclusion
 - [ok] units_present: results axis/unit: ylabel='C stock' unit=''

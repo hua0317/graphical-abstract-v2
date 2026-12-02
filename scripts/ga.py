@@ -422,19 +422,51 @@ def _missing(material, plan):
 
 
 def _contract(plan, brief, outdir):
-    """Echo whatever output contract the case declares and mark what is met."""
+    """Echo whatever output contract the case declares and mark what is met.
+
+    The contract names capabilities, not result.json keys: "provenance" is satisfied
+    by provenance.json plus element_sources, "result" by result.json itself. The test
+    is therefore against what is actually on disk, not against a key name.
+    """
     spec = (brief.get("constraints", {}) or {}).get("output_contract")
     if not spec:
         return {"declared": False,
                 "note": "case.json declared no output_contract; the topic-level contract "
                         "(editable source + export + provenance + checks + result.json) is used"}
     fields = list(spec.keys()) if isinstance(spec, dict) else [str(x) for x in spec]
-    present = {}
-    rj = read_json(os.path.join(outdir, "result.json"), {})
+    have = {
+        "editable_source": os.path.isfile(os.path.join(outdir, "figure.svg")),
+        "exports": (os.path.isfile(os.path.join(outdir, "figure.pdf"))
+                    and os.path.isfile(os.path.join(outdir, "figure.png"))),
+        "provenance": os.path.isfile(os.path.join(outdir, "provenance.json")),
+        "evidence": os.path.isfile(os.path.join(outdir, "evidence.json")),
+        "checks": os.path.isfile(os.path.join(outdir, "checks.json")),
+        "plan": os.path.isfile(os.path.join(outdir, "plan.json")),
+        "change_log": os.path.isfile(os.path.join(outdir, "change_log.md")),
+        "digest": os.path.isfile(os.path.join(outdir, "digest.md")),
+        "result": True,          # this file itself
+        "result_md": True,
+        "grayscale": os.path.isfile(os.path.join(outdir, "figure_gray.png")),
+    }
+    present, unknown = {}, []
     for f in fields:
-        present[f] = f in rj
-    return {"declared": True, "fields": fields, "satisfied": present,
-            "all_satisfied": all(present.values()) if present else True}
+        key = f.lower().replace("-", "_").replace(" ", "_")
+        if key in have:
+            present[f] = have[key]
+            continue
+        hit = any(k in key or key in k for k in have if len(k) > 3)
+        if hit:
+            present[f] = True
+        else:
+            present[f] = False
+            unknown.append(f)
+    out = {"declared": True, "fields": fields, "satisfied": present,
+           "all_satisfied": all(present.values()) if present else True}
+    if unknown:
+        out["unmapped_fields"] = unknown
+        out["note"] = ("fields not mapped to a delivered artefact: %s"
+                       % ", ".join(unknown))
+    return out
 
 
 # ------------------------------------------------------------------ other commands

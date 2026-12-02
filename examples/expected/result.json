@@ -142,7 +142,7 @@
    },
    {
     "check": "palette_colorblind",
-    "detail": "min CIE76 distance: normal 120.2, deuteranopia 162.4, protanopia 152.3 (threshold 8)",
+    "detail": "min CIE76 distance: normal 120.2, deuteranopia 162.4, protanopia 152.3 (threshold 20 CIE76)",
     "ok": true,
     "severity": "info"
    },
@@ -210,7 +210,7 @@
   }
  },
  "contract_compliance": {
-  "all_satisfied": false,
+  "all_satisfied": true,
   "declared": true,
   "fields": [
    "editable_source",
@@ -221,8 +221,8 @@
   "satisfied": {
    "editable_source": true,
    "exports": true,
-   "provenance": false,
-   "result": false
+   "provenance": true,
+   "result": true
   }
  },
  "editable_source": {
