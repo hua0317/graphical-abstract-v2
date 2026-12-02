@@ -1,0 +1,333 @@
+{
+ "by_id": {
+  "E01": {
+   "chars": 92,
+   "file": "paper.md",
+   "id": "E01",
+   "kind": "title",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "Tree species and mycorrhizal association control topsoil carbon storage in temperate forests",
+   "sha256": "9de5bdbf7fd87f48"
+  },
+  "E02": {
+   "chars": 185,
+   "file": "paper.md",
+   "id": "E02",
+   "kind": "abstract",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved.",
+   "sha256": "e99e80f6ef90d4a6"
+  },
+  "E03": {
+   "chars": 147,
+   "file": "paper.md",
+   "id": "E03",
+   "kind": "abstract",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock.",
+   "sha256": "99cece54b810f0ee"
+  },
+  "E04": {
+   "chars": 127,
+   "file": "paper.md",
+   "id": "E04",
+   "kind": "abstract",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "The difference persisted when the forest floor was excluded, which indicates a mineral-soil rather than a litter-driven effect.",
+   "sha256": "c84d694058aa535d"
+  },
+  "E05": {
+   "chars": 430,
+   "file": "paper.md",
+   "id": "E05",
+   "kind": "section",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "ABSTRACT. ABSTRACT Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved. We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock. Broadleaved stands stored more carbon than coniferous stands in…",
+   "sha256": "bc3ef0139024a643"
+  },
+  "E06": {
+   "chars": 445,
+   "file": "paper.md",
+   "id": "E06",
+   "kind": "section",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species groups with a linear model that included mycorrhizal association as a grouping factor. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous…",
+   "sha256": "f7a5c40e63b13024"
+  },
+  "E07": {
+   "chars": 431,
+   "file": "paper.md",
+   "id": "E07",
+   "kind": "section",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and ectomycorrhizal plots 53.3 units. 3 CONCLUSION Species selection shifts topsoil carbon storage by roughly one fifth, which is large enough to matter for management but small enough that it cannot substitute for…",
+   "sha256": "857ea6d70fb882d5"
+  },
+  "E08": {
+   "chars": 211,
+   "file": "paper.md",
+   "id": "E08",
+   "kind": "section",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "3 CONCLUSION. 3 CONCLUSION Species selection shifts topsoil carbon storage by roughly one fifth, which is large enough to matter for management but small enough that it cannot substitute for emission reduction.",
+   "sha256": "6080ca3d9b713337"
+  },
+  "E09": {
+   "chars": 147,
+   "file": "paper.md",
+   "id": "E09",
+   "kind": "numeric",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock.",
+   "sha256": "99cece54b810f0ee",
+   "unit": "plots",
+   "value": "48"
+  },
+  "E10": {
+   "chars": 112,
+   "file": "c_stock.csv",
+   "id": "E10",
+   "kind": "table_schema",
+   "locator": "",
+   "page": null,
+   "quote": "c_stock.csv: 48 rows x 5 cols; columns: species_group(cat), mycorrhiza(cat), plot_id(cat), c_stock(num), se(num)",
+   "sha256": "7beb29966e8e8d93",
+   "table": "c_stock.csv"
+  },
+  "E11": {
+   "chars": 634,
+   "file": "paper.md",
+   "id": "E11",
+   "kind": "text",
+   "locator": "",
+   "page": null,
+   "quote": "ABSTRACT Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved. We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock. Broadleaved stands stored more carbon than coniferous stands in every…",
+   "sha256": "7e617984498566a3"
+  },
+  "E12": {
+   "chars": 279,
+   "file": "paper.md",
+   "id": "E12",
+   "kind": "text",
+   "locator": "",
+   "page": null,
+   "quote": "1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species groups with a linear model that included mycorrhizal association as a grouping factor.",
+   "sha256": "3b183b30f1e954f5"
+  },
+  "E13": {
+   "chars": 229,
+   "file": "paper.md",
+   "id": "E13",
+   "kind": "text",
+   "locator": "",
+   "page": null,
+   "quote": "2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and ectomycorrhizal plots 53.3 units.",
+   "sha256": "ecfe3cdd204b2621"
+  },
+  "E14": {
+   "chars": 66,
+   "file": "task.md",
+   "id": "E14",
+   "kind": "task",
+   "locator": "",
+   "page": null,
+   "quote": "Panels: research question, approach, key result chart, conclusion.",
+   "sha256": "8e8b91df374435e1"
+  },
+  "E15": {
+   "chars": 189,
+   "file": "task.md",
+   "id": "E15",
+   "kind": "task",
+   "locator": "",
+   "page": null,
+   "quote": "Use the supplied c_stock.csv for the results panel; read the manuscript in paper.md. # Graphical abstract workorder Make one page that reads problem -> approach -> key result -> conclusion.",
+   "sha256": "9ff7e1b3440a8767"
+  },
+  "E16": {
+   "chars": 80,
+   "file": "task.md",
+   "id": "E16",
+   "kind": "task",
+   "locator": "",
+   "page": null,
+   "quote": "The results panel must be computed from c_stock.csv (do not retype its numbers).",
+   "sha256": "e7da6aeb7025dfa2"
+  }
+ },
+ "items": [
+  {
+   "chars": 92,
+   "file": "paper.md",
+   "id": "E01",
+   "kind": "title",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "Tree species and mycorrhizal association control topsoil carbon storage in temperate forests",
+   "sha256": "9de5bdbf7fd87f48"
+  },
+  {
+   "chars": 185,
+   "file": "paper.md",
+   "id": "E02",
+   "kind": "abstract",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved.",
+   "sha256": "e99e80f6ef90d4a6"
+  },
+  {
+   "chars": 147,
+   "file": "paper.md",
+   "id": "E03",
+   "kind": "abstract",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock.",
+   "sha256": "99cece54b810f0ee"
+  },
+  {
+   "chars": 127,
+   "file": "paper.md",
+   "id": "E04",
+   "kind": "abstract",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "The difference persisted when the forest floor was excluded, which indicates a mineral-soil rather than a litter-driven effect.",
+   "sha256": "c84d694058aa535d"
+  },
+  {
+   "chars": 430,
+   "file": "paper.md",
+   "id": "E05",
+   "kind": "section",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "ABSTRACT. ABSTRACT Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved. We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock. Broadleaved stands stored more carbon than coniferous stands in…",
+   "sha256": "bc3ef0139024a643"
+  },
+  {
+   "chars": 445,
+   "file": "paper.md",
+   "id": "E06",
+   "kind": "section",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species groups with a linear model that included mycorrhizal association as a grouping factor. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous…",
+   "sha256": "f7a5c40e63b13024"
+  },
+  {
+   "chars": 431,
+   "file": "paper.md",
+   "id": "E07",
+   "kind": "section",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and ectomycorrhizal plots 53.3 units. 3 CONCLUSION Species selection shifts topsoil carbon storage by roughly one fifth, which is large enough to matter for management but small enough that it cannot substitute for…",
+   "sha256": "857ea6d70fb882d5"
+  },
+  {
+   "chars": 211,
+   "file": "paper.md",
+   "id": "E08",
+   "kind": "section",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "3 CONCLUSION. 3 CONCLUSION Species selection shifts topsoil carbon storage by roughly one fifth, which is large enough to matter for management but small enough that it cannot substitute for emission reduction.",
+   "sha256": "6080ca3d9b713337"
+  },
+  {
+   "chars": 147,
+   "file": "paper.md",
+   "id": "E09",
+   "kind": "numeric",
+   "locator": "p.1",
+   "page": 1,
+   "quote": "We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock.",
+   "sha256": "99cece54b810f0ee",
+   "unit": "plots",
+   "value": "48"
+  },
+  {
+   "chars": 112,
+   "file": "c_stock.csv",
+   "id": "E10",
+   "kind": "table_schema",
+   "locator": "",
+   "page": null,
+   "quote": "c_stock.csv: 48 rows x 5 cols; columns: species_group(cat), mycorrhiza(cat), plot_id(cat), c_stock(num), se(num)",
+   "sha256": "7beb29966e8e8d93",
+   "table": "c_stock.csv"
+  },
+  {
+   "chars": 634,
+   "file": "paper.md",
+   "id": "E11",
+   "kind": "text",
+   "locator": "",
+   "page": null,
+   "quote": "ABSTRACT Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved. We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock. Broadleaved stands stored more carbon than coniferous stands in every…",
+   "sha256": "7e617984498566a3"
+  },
+  {
+   "chars": 279,
+   "file": "paper.md",
+   "id": "E12",
+   "kind": "text",
+   "locator": "",
+   "page": null,
+   "quote": "1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species groups with a linear model that included mycorrhizal association as a grouping factor.",
+   "sha256": "3b183b30f1e954f5"
+  },
+  {
+   "chars": 229,
+   "file": "paper.md",
+   "id": "E13",
+   "kind": "text",
+   "locator": "",
+   "page": null,
+   "quote": "2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and ectomycorrhizal plots 53.3 units.",
+   "sha256": "ecfe3cdd204b2621"
+  },
+  {
+   "chars": 66,
+   "file": "task.md",
+   "id": "E14",
+   "kind": "task",
+   "locator": "",
+   "page": null,
+   "quote": "Panels: research question, approach, key result chart, conclusion.",
+   "sha256": "8e8b91df374435e1"
+  },
+  {
+   "chars": 189,
+   "file": "task.md",
+   "id": "E15",
+   "kind": "task",
+   "locator": "",
+   "page": null,
+   "quote": "Use the supplied c_stock.csv for the results panel; read the manuscript in paper.md. # Graphical abstract workorder Make one page that reads problem -> approach -> key result -> conclusion.",
+   "sha256": "9ff7e1b3440a8767"
+  },
+  {
+   "chars": 80,
+   "file": "task.md",
+   "id": "E16",
+   "kind": "task",
+   "locator": "",
+   "page": null,
+   "quote": "The results panel must be computed from c_stock.csv (do not retype its numbers).",
+   "sha256": "e7da6aeb7025dfa2"
+  }
+ ],
+ "language": "en"
+}

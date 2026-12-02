@@ -1,0 +1,1494 @@
+{
+ "case_id": "demo-en-001",
+ "chart": {
+  "agg": "mean",
+  "error": "column:se",
+  "extracted": [
+   {
+    "label": "Broadleaf",
+    "series": [
+     "AM",
+     "ECM"
+    ],
+    "values": [
+     61.03333333333333,
+     53.13333333333333
+    ]
+   },
+   {
+    "label": "Conifer",
+    "series": [
+     "AM",
+     "ECM"
+    ],
+    "values": [
+     44.89166666666667,
+     37.4
+    ]
+   }
+  ],
+  "file": "c_stock.csv",
+  "file_sha256": "0197e56e5d64f070",
+  "formula": "mean of 'c_stock' per 'species_group' grouped by 'mycorrhiza'",
+  "group": "mycorrhiza",
+  "mode": "computed",
+  "rows_total": 48,
+  "rows_used": 48,
+  "x": "species_group",
+  "y": "c_stock"
+ },
+ "elements": [
+  {
+   "bbox_pt": [
+    0.0,
+    0.0,
+    432.0,
+    252.0
+   ],
+   "element_id": "shape_01",
+   "evidence": [],
+   "kind": "shape",
+   "panel": null,
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    11.55,
+    376.51,
+    13.6
+   ],
+   "element_id": "title_02",
+   "evidence": [],
+   "kind": "title",
+   "panel": null,
+   "text": "Tree species and mycorrhizal association control"
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    26.78,
+    338.64,
+    13.6
+   ],
+   "element_id": "title_03",
+   "evidence": [],
+   "kind": "title",
+   "panel": null,
+   "text": "topsoil carbon storage in temperate forests"
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    40.83,
+    31.68,
+    6.1
+   ],
+   "element_id": "subtitle_04",
+   "evidence": [],
+   "kind": "subtitle",
+   "panel": null,
+   "text": "48 records"
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    48.06,
+    412.13,
+    0.0
+   ],
+   "element_id": "line_05",
+   "evidence": [],
+   "kind": "line",
+   "panel": null,
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    51.46,
+    82.4,
+    185.54
+   ],
+   "element_id": "panel_frame_06",
+   "evidence": [],
+   "kind": "panel_frame",
+   "panel": "P1",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    10.24,
+    51.76,
+    81.8,
+    1.2
+   ],
+   "element_id": "panel_accent_07",
+   "evidence": [],
+   "kind": "panel_accent",
+   "panel": "P1",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    13.84,
+    55.76,
+    6.2,
+    6.2
+   ],
+   "element_id": "panel_badge_08",
+   "evidence": [],
+   "kind": "panel_badge",
+   "panel": "P1",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    15.14,
+    56.16,
+    3.6,
+    5.4
+   ],
+   "element_id": "panel_num_09",
+   "evidence": [],
+   "kind": "panel_num",
+   "panel": "P1",
+   "text": "1"
+  },
+  {
+   "bbox_pt": [
+    21.94,
+    55.81,
+    32.4,
+    6.1
+   ],
+   "element_id": "panel_header_10",
+   "evidence": [],
+   "kind": "panel_header",
+   "panel": "P1",
+   "text": "PROBLEM"
+  },
+  {
+   "bbox_pt": [
+    12.54,
+    64.06,
+    77.2,
+    0.0
+   ],
+   "element_id": "line_11",
+   "evidence": [],
+   "kind": "line",
+   "panel": "P1",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    95.59,
+    35.28,
+    8.21
+   ],
+   "element_id": "para_12",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para",
+   "panel": "P1",
+   "text": "Whether"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    105.57,
+    51.18,
+    8.21
+   ],
+   "element_id": "para_cont_13",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "text": "broadleaved"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    115.55,
+    50.7,
+    8.21
+   ],
+   "element_id": "para_cont_14",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "text": "stands store"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    125.52,
+    50.94,
+    8.21
+   ],
+   "element_id": "para_cont_15",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "text": "more topsoil"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    135.5,
+    49.92,
+    8.21
+   ],
+   "element_id": "para_cont_16",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "text": "carbon than"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    145.48,
+    72.78,
+    8.21
+   ],
+   "element_id": "para_cont_17",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "text": "coniferous stands"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    155.46,
+    42.78,
+    8.21
+   ],
+   "element_id": "para_cont_18",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "text": "across soil"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    165.44,
+    63.9,
+    8.21
+   ],
+   "element_id": "para_cont_19",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "text": "depths remains"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    175.42,
+    48.06,
+    8.21
+   ],
+   "element_id": "para_cont_20",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "text": "unresolved."
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    77.86,
+    24.0,
+    7.44
+   ],
+   "element_id": "glyph_part_21",
+   "evidence": [],
+   "kind": "glyph_part",
+   "panel": "P1",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    13.86,
+    76.78,
+    4.8,
+    4.8
+   ],
+   "element_id": "glyph_part_22",
+   "evidence": [],
+   "kind": "glyph_part",
+   "panel": "P1",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    25.86,
+    74.38,
+    3.84,
+    3.84
+   ],
+   "element_id": "glyph_part_23",
+   "evidence": [],
+   "kind": "glyph_part",
+   "panel": "P1",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    33.42,
+    78.58,
+    3.12,
+    3.12
+   ],
+   "element_id": "glyph_part_24",
+   "evidence": [],
+   "kind": "glyph_part",
+   "panel": "P1",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    21.78,
+    71.02,
+    9.12,
+    3.6
+   ],
+   "element_id": "glyph_part_25",
+   "evidence": [],
+   "kind": "glyph_part",
+   "panel": "P1",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    217.43,
+    10.56,
+    7.6
+   ],
+   "element_id": "stat_value_26",
+   "evidence": [
+    "E09"
+   ],
+   "kind": "stat_value",
+   "panel": "P1",
+   "text": "48"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    227.12,
+    12.72,
+    5.33
+   ],
+   "element_id": "stat_label_27",
+   "evidence": [],
+   "kind": "stat_label",
+   "panel": "P1",
+   "text": "plots"
+  },
+  {
+   "bbox_pt": [
+    95.73,
+    51.46,
+    101.29,
+    185.54
+   ],
+   "element_id": "panel_frame_28",
+   "evidence": [],
+   "kind": "panel_frame",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    96.03,
+    51.76,
+    100.69,
+    1.2
+   ],
+   "element_id": "panel_accent_29",
+   "evidence": [],
+   "kind": "panel_accent",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    99.63,
+    55.76,
+    6.2,
+    6.2
+   ],
+   "element_id": "panel_badge_30",
+   "evidence": [],
+   "kind": "panel_badge",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    100.93,
+    56.16,
+    3.6,
+    5.4
+   ],
+   "element_id": "panel_num_31",
+   "evidence": [],
+   "kind": "panel_num",
+   "panel": "P2",
+   "text": "2"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    55.81,
+    36.55,
+    6.1
+   ],
+   "element_id": "panel_header_32",
+   "evidence": [],
+   "kind": "panel_header",
+   "panel": "P2",
+   "text": "APPROACH"
+  },
+  {
+   "bbox_pt": [
+    98.33,
+    64.06,
+    96.09,
+    0.0
+   ],
+   "element_id": "line_33",
+   "evidence": [],
+   "kind": "line",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    100.13,
+    74.71,
+    92.49,
+    34.12
+   ],
+   "element_id": "step_box_34",
+   "evidence": [],
+   "kind": "step_box",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    100.13,
+    74.71,
+    1.1,
+    34.12
+   ],
+   "element_id": "shape_35",
+   "evidence": [],
+   "kind": "shape",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    103.33,
+    75.32,
+    3.6,
+    5.0
+   ],
+   "element_id": "step_num_36",
+   "evidence": [],
+   "kind": "step_num",
+   "panel": "P2",
+   "text": "1"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    76.57,
+    59.52,
+    5.04
+   ],
+   "element_id": "step_label_37",
+   "evidence": [],
+   "kind": "step_label",
+   "panel": "P2",
+   "text": "Compiled plot-level…"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    83.89,
+    70.92,
+    6.29
+   ],
+   "element_id": "step_detail_38",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail",
+   "panel": "P2",
+   "text": "We compiled plot-level"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    91.46,
+    73.17,
+    6.29
+   ],
+   "element_id": "step_detail_cont_39",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "text": "measurements from 48"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    99.02,
+    48.48,
+    6.29
+   ],
+   "element_id": "step_detail_cont_40",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "text": "inventory plots."
+  },
+  {
+   "bbox_pt": [
+    145.37,
+    108.73,
+    2.0,
+    7.71
+   ],
+   "element_id": "arrow_41",
+   "evidence": [],
+   "kind": "arrow",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    100.13,
+    117.83,
+    92.49,
+    42.7
+   ],
+   "element_id": "step_box_42",
+   "evidence": [],
+   "kind": "step_box",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    100.13,
+    117.83,
+    1.1,
+    42.7
+   ],
+   "element_id": "shape_43",
+   "evidence": [],
+   "kind": "shape",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    103.33,
+    117.91,
+    4.08,
+    5.68
+   ],
+   "element_id": "step_num_44",
+   "evidence": [],
+   "kind": "step_num",
+   "panel": "P2",
+   "text": "2"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    119.83,
+    83.52,
+    5.99
+   ],
+   "element_id": "step_label_45",
+   "evidence": [],
+   "kind": "step_label",
+   "panel": "P2",
+   "text": "Extracted topsoil carbon"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    128.15,
+    64.33,
+    6.29
+   ],
+   "element_id": "step_detail_46",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail",
+   "panel": "P2",
+   "text": "We extracted topsoil"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    135.72,
+    75.12,
+    6.29
+   ],
+   "element_id": "step_detail_cont_47",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "text": "carbon stock, stand age"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    143.28,
+    49.94,
+    6.29
+   ],
+   "element_id": "step_detail_cont_48",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "text": "and mycorrhizal"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    150.85,
+    78.24,
+    6.29
+   ],
+   "element_id": "step_detail_cont_49",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "text": "association for each plot."
+  },
+  {
+   "bbox_pt": [
+    145.37,
+    160.43,
+    2.0,
+    7.71
+   ],
+   "element_id": "arrow_50",
+   "evidence": [],
+   "kind": "arrow",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    100.13,
+    169.53,
+    92.49,
+    49.84
+   ],
+   "element_id": "step_box_51",
+   "evidence": [],
+   "kind": "step_box",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    100.13,
+    169.53,
+    1.1,
+    49.84
+   ],
+   "element_id": "shape_52",
+   "evidence": [],
+   "kind": "shape",
+   "panel": "P2",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    103.33,
+    169.83,
+    3.6,
+    5.4
+   ],
+   "element_id": "step_num_53",
+   "evidence": [],
+   "kind": "step_num",
+   "panel": "P2",
+   "text": "3"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    171.53,
+    82.8,
+    5.7
+   ],
+   "element_id": "step_label_54",
+   "evidence": [],
+   "kind": "step_label",
+   "panel": "P2",
+   "text": "Compared species groups"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    179.55,
+    68.62,
+    6.29
+   ],
+   "element_id": "step_detail_55",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail",
+   "panel": "P2",
+   "text": "We compared species"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    187.12,
+    83.14,
+    6.29
+   ],
+   "element_id": "step_detail_cont_56",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "text": "groups with a linear model"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    194.68,
+    78.98,
+    6.29
+   ],
+   "element_id": "step_detail_cont_57",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "text": "that included mycorrhizal"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    202.25,
+    79.78,
+    6.29
+   ],
+   "element_id": "step_detail_cont_58",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "text": "association as a grouping"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    209.81,
+    19.59,
+    6.29
+   ],
+   "element_id": "step_detail_cont_59",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "text": "factor."
+  },
+  {
+   "bbox_pt": [
+    200.42,
+    51.46,
+    130.63,
+    185.54
+   ],
+   "element_id": "panel_frame_60",
+   "evidence": [],
+   "kind": "panel_frame",
+   "panel": "P3",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    200.72,
+    51.76,
+    130.03,
+    1.2
+   ],
+   "element_id": "panel_accent_61",
+   "evidence": [],
+   "kind": "panel_accent",
+   "panel": "P3",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    204.32,
+    55.76,
+    6.2,
+    6.2
+   ],
+   "element_id": "panel_badge_62",
+   "evidence": [],
+   "kind": "panel_badge",
+   "panel": "P3",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    205.62,
+    56.16,
+    3.6,
+    5.4
+   ],
+   "element_id": "panel_num_63",
+   "evidence": [],
+   "kind": "panel_num",
+   "panel": "P3",
+   "text": "3"
+  },
+  {
+   "bbox_pt": [
+    212.42,
+    55.81,
+    39.79,
+    6.1
+   ],
+   "element_id": "panel_header_64",
+   "evidence": [],
+   "kind": "panel_header",
+   "panel": "P3",
+   "text": "KEY RESULT"
+  },
+  {
+   "bbox_pt": [
+    203.02,
+    64.06,
+    125.43,
+    0.0
+   ],
+   "element_id": "line_65",
+   "evidence": [],
+   "kind": "line",
+   "panel": "P3",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    205.32,
+    68.06,
+    4.2,
+    2.6
+   ],
+   "element_id": "legend_chip_66",
+   "evidence": [],
+   "kind": "legend_chip",
+   "panel": null,
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    211.12,
+    67.27,
+    7.68,
+    5.0
+   ],
+   "element_id": "legend_label_67",
+   "evidence": [],
+   "kind": "legend_label",
+   "panel": null,
+   "text": "AM"
+  },
+  {
+   "bbox_pt": [
+    220.2,
+    68.06,
+    4.2,
+    2.6
+   ],
+   "element_id": "legend_chip_68",
+   "evidence": [],
+   "kind": "legend_chip",
+   "panel": null,
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    226.0,
+    67.27,
+    11.04,
+    5.0
+   ],
+   "element_id": "legend_label_69",
+   "evidence": [],
+   "kind": "legend_label",
+   "panel": null,
+   "text": "ECM"
+  },
+  {
+   "bbox_pt": [
+    217.02,
+    77.26,
+    108.43,
+    145.14
+   ],
+   "element_id": "chart_axes_70",
+   "evidence": [],
+   "kind": "chart_axes",
+   "panel": "P3",
+   "text": "Broadleaf; Conifer"
+  },
+  {
+   "bbox_pt": [
+    253.4,
+    229.96,
+    35.65,
+    5.04
+   ],
+   "element_id": "axis_xlabel_71",
+   "evidence": [],
+   "kind": "axis_xlabel",
+   "panel": "P3",
+   "text": "Species group"
+  },
+  {
+   "bbox_pt": [
+    202.7,
+    140.47,
+    5.04,
+    18.72
+   ],
+   "element_id": "axis_ylabel_72",
+   "evidence": [],
+   "kind": "axis_ylabel",
+   "panel": "P3",
+   "text": "C stock"
+  },
+  {
+   "bbox_pt": [
+    334.44,
+    51.46,
+    87.62,
+    185.54
+   ],
+   "element_id": "panel_frame_73",
+   "evidence": [],
+   "kind": "panel_frame",
+   "panel": "P4",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    334.74,
+    51.76,
+    87.02,
+    1.2
+   ],
+   "element_id": "panel_accent_74",
+   "evidence": [],
+   "kind": "panel_accent",
+   "panel": "P4",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    338.34,
+    55.76,
+    6.2,
+    6.2
+   ],
+   "element_id": "panel_badge_75",
+   "evidence": [],
+   "kind": "panel_badge",
+   "panel": "P4",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    339.64,
+    56.16,
+    3.6,
+    5.4
+   ],
+   "element_id": "panel_num_76",
+   "evidence": [],
+   "kind": "panel_num",
+   "panel": "P4",
+   "text": "4"
+  },
+  {
+   "bbox_pt": [
+    346.44,
+    55.81,
+    43.7,
+    6.1
+   ],
+   "element_id": "panel_header_77",
+   "evidence": [],
+   "kind": "panel_header",
+   "panel": "P4",
+   "text": "CONCLUSION"
+  },
+  {
+   "bbox_pt": [
+    337.04,
+    64.06,
+    82.42,
+    0.0
+   ],
+   "element_id": "line_78",
+   "evidence": [],
+   "kind": "line",
+   "panel": "P4",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    67.86,
+    76.56,
+    8.83
+   ],
+   "element_id": "para_79",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para",
+   "panel": "P4",
+   "text": "Species selection"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    78.6,
+    56.01,
+    8.83
+   ],
+   "element_id": "para_cont_80",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "shifts topsoil"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    89.34,
+    67.2,
+    8.83
+   ],
+   "element_id": "para_cont_81",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "carbon storage"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    100.07,
+    66.28,
+    8.83
+   ],
+   "element_id": "para_cont_82",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "by roughly one"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    110.81,
+    58.65,
+    8.83
+   ],
+   "element_id": "para_cont_83",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "fifth, which is"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    121.54,
+    70.41,
+    8.83
+   ],
+   "element_id": "para_cont_84",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "large enough to"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    132.28,
+    45.6,
+    8.83
+   ],
+   "element_id": "para_cont_85",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "matter for"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    143.02,
+    77.04,
+    8.83
+   ],
+   "element_id": "para_cont_86",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "management but"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    153.75,
+    59.52,
+    8.83
+   ],
+   "element_id": "para_cont_87",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "small enough"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    164.49,
+    60.48,
+    8.83
+   ],
+   "element_id": "para_cont_88",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "that it cannot"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    175.22,
+    59.52,
+    8.83
+   ],
+   "element_id": "para_cont_89",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "substitute for"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    185.96,
+    39.12,
+    8.83
+   ],
+   "element_id": "para_cont_90",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "emission"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    196.7,
+    44.68,
+    8.83
+   ],
+   "element_id": "para_cont_91",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "text": "reduction."
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    213.0,
+    78.82,
+    20.0
+   ],
+   "element_id": "headline_box_92",
+   "evidence": [],
+   "kind": "headline_box",
+   "panel": "P4",
+   "text": null
+  },
+  {
+   "bbox_pt": [
+    341.44,
+    213.6,
+    15.36,
+    11.04
+   ],
+   "element_id": "headline_value_93",
+   "evidence": [],
+   "kind": "headline_value",
+   "panel": "P4",
+   "text": "61"
+  },
+  {
+   "bbox_pt": [
+    341.44,
+    223.92,
+    55.81,
+    5.33
+   ],
+   "element_id": "headline_label_94",
+   "evidence": [],
+   "kind": "headline_label",
+   "panel": "P4",
+   "text": "C stock·Broadleaf·AM"
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    236.76,
+    108.15,
+    5.04
+   ],
+   "element_id": "source_line_95",
+   "evidence": [],
+   "kind": "source_line",
+   "panel": null,
+   "text": "Sources: [S1] c_stock.csv  ·  [S2] paper.md"
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    241.36,
+    242.73,
+    5.04
+   ],
+   "element_id": "export_note_96",
+   "evidence": [],
+   "kind": "export_note",
+   "panel": null,
+   "text": "Editable vector source: figure.svg (named, text stays text) · 1800×1050 px @ 300 dpi · plan vv1"
+  }
+ ],
+ "evidence": [
+  {
+   "file": "paper.md",
+   "id": "E01",
+   "kind": "title",
+   "locator": "p.1",
+   "quote": "Tree species and mycorrhizal association control topsoil carbon storage in temperate forests"
+  },
+  {
+   "file": "paper.md",
+   "id": "E02",
+   "kind": "abstract",
+   "locator": "p.1",
+   "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+  },
+  {
+   "file": "paper.md",
+   "id": "E03",
+   "kind": "abstract",
+   "locator": "p.1",
+   "quote": "We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock."
+  },
+  {
+   "file": "paper.md",
+   "id": "E04",
+   "kind": "abstract",
+   "locator": "p.1",
+   "quote": "The difference persisted when the forest floor was excluded, which indicates a mineral-soil rather than a litter-driven effect."
+  },
+  {
+   "file": "paper.md",
+   "id": "E05",
+   "kind": "section",
+   "locator": "p.1",
+   "quote": "ABSTRACT. ABSTRACT Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved. We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock. Broadleaved stands stored more carbon than coniferous stands in…"
+  },
+  {
+   "file": "paper.md",
+   "id": "E06",
+   "kind": "section",
+   "locator": "p.1",
+   "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species groups with a linear model that included mycorrhizal association as a grouping factor. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous…"
+  },
+  {
+   "file": "paper.md",
+   "id": "E07",
+   "kind": "section",
+   "locator": "p.1",
+   "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and ectomycorrhizal plots 53.3 units. 3 CONCLUSION Species selection shifts topsoil carbon storage by roughly one fifth, which is large enough to matter for management but small enough that it cannot substitute for…"
+  },
+  {
+   "file": "paper.md",
+   "id": "E08",
+   "kind": "section",
+   "locator": "p.1",
+   "quote": "3 CONCLUSION. 3 CONCLUSION Species selection shifts topsoil carbon storage by roughly one fifth, which is large enough to matter for management but small enough that it cannot substitute for emission reduction."
+  },
+  {
+   "file": "paper.md",
+   "id": "E09",
+   "kind": "numeric",
+   "locator": "p.1",
+   "quote": "We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock."
+  },
+  {
+   "file": "c_stock.csv",
+   "id": "E10",
+   "kind": "table_schema",
+   "locator": "",
+   "quote": "c_stock.csv: 48 rows x 5 cols; columns: species_group(cat), mycorrhiza(cat), plot_id(cat), c_stock(num), se(num)"
+  },
+  {
+   "file": "paper.md",
+   "id": "E11",
+   "kind": "text",
+   "locator": "",
+   "quote": "ABSTRACT Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved. We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock. Broadleaved stands stored more carbon than coniferous stands in every…"
+  },
+  {
+   "file": "paper.md",
+   "id": "E12",
+   "kind": "text",
+   "locator": "",
+   "quote": "1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species groups with a linear model that included mycorrhizal association as a grouping factor."
+  },
+  {
+   "file": "paper.md",
+   "id": "E13",
+   "kind": "text",
+   "locator": "",
+   "quote": "2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and ectomycorrhizal plots 53.3 units."
+  },
+  {
+   "file": "task.md",
+   "id": "E14",
+   "kind": "task",
+   "locator": "",
+   "quote": "Panels: research question, approach, key result chart, conclusion."
+  },
+  {
+   "file": "task.md",
+   "id": "E15",
+   "kind": "task",
+   "locator": "",
+   "quote": "Use the supplied c_stock.csv for the results panel; read the manuscript in paper.md. # Graphical abstract workorder Make one page that reads problem -> approach -> key result -> conclusion."
+  },
+  {
+   "file": "task.md",
+   "id": "E16",
+   "kind": "task",
+   "locator": "",
+   "quote": "The results panel must be computed from c_stock.csv (do not retype its numbers)."
+  }
+ ],
+ "inputs": [
+  {
+   "file": "c_stock.csv",
+   "sha256": "0197e56e5d64f070bad55ddf20f59ab55530862d38a8aaaaa3c92968799c6379"
+  },
+  {
+   "file": "case.json",
+   "sha256": "85ed23d9e54be4dd6c77a4181fb684e68b9d887f8476e9f3eaaf177bf4b8b816"
+  },
+  {
+   "file": "paper.md",
+   "sha256": "c5da7a9e850cbcc11cf537648847ed8590081d8235668247ff79128c7af843f5"
+  },
+  {
+   "file": "task.md",
+   "sha256": "2523edecec932174fede759f24b49855982ef442b5e6b4cada8b550d746adea1"
+  }
+ ],
+ "plan_sha256": "e13b8b65bad45e7491beaf7eb61ad3d2c490ee37493c7c096f048b02ef341203",
+ "schema": "ga-provenance/1.0"
+}

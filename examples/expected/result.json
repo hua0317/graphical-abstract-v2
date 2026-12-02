@@ -1,0 +1,1731 @@
+{
+ "artifacts": [
+  {
+   "bytes": 38201,
+   "format": "svg",
+   "id": "art_svg",
+   "path": "figure.svg",
+   "role": "editable_source",
+   "sha256": "0bdd1633be4893e70d76eaae7d71c6834e48a06e4840ecbd8224b72900b3d7fd"
+  },
+  {
+   "bytes": 44258,
+   "format": "pdf",
+   "id": "art_pdf",
+   "path": "figure.pdf",
+   "role": "vector_export",
+   "sha256": "385024df71eea66c63646da829b1577a7774f2b6d0f08b1066bb029cd344641b"
+  },
+  {
+   "bytes": 242332,
+   "format": "png",
+   "id": "art_png",
+   "path": "figure.png",
+   "role": "raster_export",
+   "sha256": "49e8252e21e03d013322928c5b0442dfff74c28e8c15ca4f67bc150845c64e36"
+  },
+  {
+   "bytes": 117111,
+   "format": "png",
+   "id": "art_gray",
+   "path": "figure_gray.png",
+   "role": "grayscale_preview",
+   "sha256": "abf30c79cf8e43b75f2e11f1dfce4df3459c147e4be9b81bc77fc0033f368352"
+  }
+ ],
+ "case_id": "demo-en-001",
+ "change_log": [
+  {
+   "detail": "4 input file(s); primary text from paper.md via text (high)",
+   "step": "ingest"
+  },
+  {
+   "detail": "16 evidence anchors (file + page + verbatim quote)",
+   "step": "evidence"
+  },
+  {
+   "detail": "plan from autoplan; 4 panels",
+   "step": "plan"
+  },
+  {
+   "detail": "text measured and fitted per panel; 0 truncation(s)",
+   "step": "render"
+  },
+  {
+   "detail": "svg(text) + pdf(fonts embedded) + png(300 dpi) + grayscale",
+   "step": "export"
+  },
+  {
+   "detail": "23/23 checks passed",
+   "step": "check"
+  }
+ ],
+ "checks": {
+  "items": [
+   {
+    "check": "png_pixels",
+    "detail": "1800x1050 px (expected 1800x1050 at 300 dpi)",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "pdf_page_size",
+    "detail": "432.0 x 252.0 pt (expected 432.0 x 252.0)",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "svg_size",
+    "detail": "svg width attribute 432pt",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "pdf_fonts_embedded",
+    "detail": "6 embedded font stream(s); 3 face(s): CPUQYB+DejaVuSans, GAUZHA+DejaVuSans, GPSRVJ+DejaVuSans-Bold",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "svg_text_live",
+    "detail": "71 <text> elements (editable), 150 <g> groups, 0 raster <image>",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "svg_no_raster",
+    "detail": "0 embedded raster image(s) in the editable source",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "svg_font_declared",
+    "detail": "font-family declarations: 'DejaVu Sans', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "pdf_text_roundtrip",
+    "detail": "12/13 labels recovered from the exported PDF via pdftotext (92%)",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "text_inside_panels",
+    "detail": "0 element(s) outside their panel",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "min_font_size",
+    "detail": "smallest text 5.00 pt (floor 5.0); 0 below floor",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "text_overlap",
+    "detail": "0 significant text-text overlap(s)",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "evidence_coverage",
+    "detail": "5/5 elements carry a resolvable evidence id (100%)",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "evidence_used",
+    "detail": "4 distinct evidence ids cited of 16 available",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "palette_colorblind",
+    "detail": "min CIE76 distance: normal 120.2, deuteranopia 162.4, protanopia 152.3 (threshold 8)",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "palette_grayscale",
+    "detail": "min grayscale distance 24.4 (threshold 5)",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "four_elements",
+    "detail": "panel roles in reading order: problem -> method -> results -> conclusion",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "units_present",
+    "detail": "results axis/unit: ylabel='C stock' unit=''",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "legend_present",
+    "detail": "grouped chart legend: yes",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "sources_listed",
+    "detail": "2 source file(s) listed with sha256",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "file_svg",
+    "detail": "figure.svg, 38201 bytes, sha256 0bdd1633be48",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "file_pdf",
+    "detail": "figure.pdf, 44258 bytes, sha256 385024df71ee",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "file_png",
+    "detail": "figure.png, 242332 bytes, sha256 49e8252e21e0",
+    "ok": true,
+    "severity": "info"
+   },
+   {
+    "check": "file_gray",
+    "detail": "figure_gray.png, 117111 bytes, sha256 abf30c79cf8e",
+    "ok": true,
+    "severity": "info"
+   }
+  ],
+  "summary": {
+   "failed": 0,
+   "passed": 23,
+   "ready": true,
+   "total": 23,
+   "warned": 0
+  }
+ },
+ "contract_compliance": {
+  "all_satisfied": false,
+  "declared": true,
+  "fields": [
+   "editable_source",
+   "exports",
+   "provenance",
+   "result"
+  ],
+  "satisfied": {
+   "editable_source": true,
+   "exports": true,
+   "provenance": false,
+   "result": false
+  }
+ },
+ "editable_source": {
+  "format": "svg",
+  "layer_note": "every drawn object carries a stable id (panel_prefixed); objects are grouped per panel role, so a user can select, recolour, move or retype any element in Inkscape/Illustrator without touching the rest of the figure",
+  "layers": [
+   {
+    "first_element_id": "figure_1",
+    "layer": "figure"
+   },
+   {
+    "first_element_id": "patch_1",
+    "layer": "patch"
+   },
+   {
+    "first_element_id": "axes_1",
+    "layer": "axes"
+   },
+   {
+    "first_element_id": "shape_01",
+    "layer": "shape"
+   },
+   {
+    "first_element_id": "panel_frame_06",
+    "layer": "panel_frame"
+   },
+   {
+    "first_element_id": "glyph_part_21",
+    "layer": "glyph_part"
+   },
+   {
+    "first_element_id": "panel_accent_07",
+    "layer": "panel_accent"
+   },
+   {
+    "first_element_id": "step_box_34",
+    "layer": "step_box"
+   },
+   {
+    "first_element_id": "headline_box_92",
+    "layer": "headline_box"
+   },
+   {
+    "first_element_id": "line_05",
+    "layer": "line"
+   },
+   {
+    "first_element_id": "panel_badge_08",
+    "layer": "panel_badge"
+   },
+   {
+    "first_element_id": "legend_chip_66",
+    "layer": "legend_chip"
+   },
+   {
+    "first_element_id": "arrow_41",
+    "layer": "arrow"
+   },
+   {
+    "first_element_id": "title_02",
+    "layer": "title"
+   },
+   {
+    "first_element_id": "subtitle_04",
+    "layer": "subtitle"
+   },
+   {
+    "first_element_id": "panel_num_09",
+    "layer": "panel_num"
+   },
+   {
+    "first_element_id": "panel_header_10",
+    "layer": "panel_header"
+   },
+   {
+    "first_element_id": "para_12",
+    "layer": "para"
+   },
+   {
+    "first_element_id": "para_cont_13",
+    "layer": "para_cont"
+   },
+   {
+    "first_element_id": "stat_value_26",
+    "layer": "stat_value"
+   },
+   {
+    "first_element_id": "stat_label_27",
+    "layer": "stat_label"
+   },
+   {
+    "first_element_id": "step_num_36",
+    "layer": "step_num"
+   },
+   {
+    "first_element_id": "step_label_37",
+    "layer": "step_label"
+   },
+   {
+    "first_element_id": "step_detail_38",
+    "layer": "step_detail"
+   },
+   {
+    "first_element_id": "step_detail_cont_39",
+    "layer": "step_detail_cont"
+   },
+   {
+    "first_element_id": "legend_label_67",
+    "layer": "legend_label"
+   },
+   {
+    "first_element_id": "axis_xlabel_71",
+    "layer": "axis_xlabel"
+   },
+   {
+    "first_element_id": "axis_ylabel_72",
+    "layer": "axis_ylabel"
+   },
+   {
+    "first_element_id": "headline_value_93",
+    "layer": "headline_value"
+   },
+   {
+    "first_element_id": "headline_label_94",
+    "layer": "headline_label"
+   },
+   {
+    "first_element_id": "source_line_95",
+    "layer": "source_line"
+   },
+   {
+    "first_element_id": "export_note_96",
+    "layer": "export_note"
+   },
+   {
+    "first_element_id": "chart_axes_70",
+    "layer": "chart_axes"
+   },
+   {
+    "first_element_id": "matplotlib.axis_1",
+    "layer": "matplotlib.axis"
+   },
+   {
+    "first_element_id": "xtick_1",
+    "layer": "xtick"
+   },
+   {
+    "first_element_id": "line2d_1",
+    "layer": "line2d"
+   },
+   {
+    "first_element_id": "text_1",
+    "layer": "text"
+   },
+   {
+    "first_element_id": "ytick_1",
+    "layer": "ytick"
+   },
+   {
+    "first_element_id": "P3_bar_0_0",
+    "layer": "P3_bar_0"
+   },
+   {
+    "first_element_id": "P3_bar_1_0",
+    "layer": "P3_bar_1"
+   }
+  ],
+  "path": "figure.svg",
+  "text_is_live_text": true
+ },
+ "element_sources": [
+  {
+   "bbox_pt": [
+    9.94,
+    11.55,
+    376.51,
+    13.6
+   ],
+   "element_id": "title_02",
+   "evidence": [],
+   "kind": "title",
+   "panel": null,
+   "text": "Tree species and mycorrhizal association control"
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    26.78,
+    338.64,
+    13.6
+   ],
+   "element_id": "title_03",
+   "evidence": [],
+   "kind": "title",
+   "panel": null,
+   "text": "topsoil carbon storage in temperate forests"
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    40.83,
+    31.68,
+    6.1
+   ],
+   "element_id": "subtitle_04",
+   "evidence": [],
+   "kind": "subtitle",
+   "panel": null,
+   "text": "48 records"
+  },
+  {
+   "bbox_pt": [
+    15.14,
+    56.16,
+    3.6,
+    5.4
+   ],
+   "element_id": "panel_num_09",
+   "evidence": [],
+   "kind": "panel_num",
+   "panel": "P1",
+   "text": "1"
+  },
+  {
+   "bbox_pt": [
+    21.94,
+    55.81,
+    32.4,
+    6.1
+   ],
+   "element_id": "panel_header_10",
+   "evidence": [],
+   "kind": "panel_header",
+   "panel": "P1",
+   "text": "PROBLEM"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    95.59,
+    35.28,
+    8.21
+   ],
+   "element_id": "para_12",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "Whether"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    105.57,
+    51.18,
+    8.21
+   ],
+   "element_id": "para_cont_13",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "broadleaved"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    115.55,
+    50.7,
+    8.21
+   ],
+   "element_id": "para_cont_14",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "stands store"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    125.52,
+    50.94,
+    8.21
+   ],
+   "element_id": "para_cont_15",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "more topsoil"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    135.5,
+    49.92,
+    8.21
+   ],
+   "element_id": "para_cont_16",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "carbon than"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    145.48,
+    72.78,
+    8.21
+   ],
+   "element_id": "para_cont_17",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "coniferous stands"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    155.46,
+    42.78,
+    8.21
+   ],
+   "element_id": "para_cont_18",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "across soil"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    165.44,
+    63.9,
+    8.21
+   ],
+   "element_id": "para_cont_19",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "depths remains"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    175.42,
+    48.06,
+    8.21
+   ],
+   "element_id": "para_cont_20",
+   "evidence": [
+    "E02"
+   ],
+   "kind": "para_cont",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E02",
+     "locator": "p.1",
+     "quote": "Tree species selection is a central decision in forest management, yet whether broadleaved stands store more topsoil carbon than coniferous stands across soil depths remains unresolved."
+    }
+   ],
+   "text": "unresolved."
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    217.43,
+    10.56,
+    7.6
+   ],
+   "element_id": "stat_value_26",
+   "evidence": [
+    "E09"
+   ],
+   "kind": "stat_value",
+   "panel": "P1",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E09",
+     "locator": "p.1",
+     "quote": "We synthesised 48 plots from a temperate forest inventory and quantified how species group and mycorrhizal association affect topsoil carbon stock."
+    }
+   ],
+   "text": "48"
+  },
+  {
+   "bbox_pt": [
+    14.34,
+    227.12,
+    12.72,
+    5.33
+   ],
+   "element_id": "stat_label_27",
+   "evidence": [],
+   "kind": "stat_label",
+   "panel": "P1",
+   "text": "plots"
+  },
+  {
+   "bbox_pt": [
+    100.93,
+    56.16,
+    3.6,
+    5.4
+   ],
+   "element_id": "panel_num_31",
+   "evidence": [],
+   "kind": "panel_num",
+   "panel": "P2",
+   "text": "2"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    55.81,
+    36.55,
+    6.1
+   ],
+   "element_id": "panel_header_32",
+   "evidence": [],
+   "kind": "panel_header",
+   "panel": "P2",
+   "text": "APPROACH"
+  },
+  {
+   "bbox_pt": [
+    103.33,
+    75.32,
+    3.6,
+    5.0
+   ],
+   "element_id": "step_num_36",
+   "evidence": [],
+   "kind": "step_num",
+   "panel": "P2",
+   "text": "1"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    76.57,
+    59.52,
+    5.04
+   ],
+   "element_id": "step_label_37",
+   "evidence": [],
+   "kind": "step_label",
+   "panel": "P2",
+   "text": "Compiled plot-level…"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    83.89,
+    70.92,
+    6.29
+   ],
+   "element_id": "step_detail_38",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "We compiled plot-level"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    91.46,
+    73.17,
+    6.29
+   ],
+   "element_id": "step_detail_cont_39",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "measurements from 48"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    99.02,
+    48.48,
+    6.29
+   ],
+   "element_id": "step_detail_cont_40",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "inventory plots."
+  },
+  {
+   "bbox_pt": [
+    103.33,
+    117.91,
+    4.08,
+    5.68
+   ],
+   "element_id": "step_num_44",
+   "evidence": [],
+   "kind": "step_num",
+   "panel": "P2",
+   "text": "2"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    119.83,
+    83.52,
+    5.99
+   ],
+   "element_id": "step_label_45",
+   "evidence": [],
+   "kind": "step_label",
+   "panel": "P2",
+   "text": "Extracted topsoil carbon"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    128.15,
+    64.33,
+    6.29
+   ],
+   "element_id": "step_detail_46",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "We extracted topsoil"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    135.72,
+    75.12,
+    6.29
+   ],
+   "element_id": "step_detail_cont_47",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "carbon stock, stand age"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    143.28,
+    49.94,
+    6.29
+   ],
+   "element_id": "step_detail_cont_48",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "and mycorrhizal"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    150.85,
+    78.24,
+    6.29
+   ],
+   "element_id": "step_detail_cont_49",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "association for each plot."
+  },
+  {
+   "bbox_pt": [
+    103.33,
+    169.83,
+    3.6,
+    5.4
+   ],
+   "element_id": "step_num_53",
+   "evidence": [],
+   "kind": "step_num",
+   "panel": "P2",
+   "text": "3"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    171.53,
+    82.8,
+    5.7
+   ],
+   "element_id": "step_label_54",
+   "evidence": [],
+   "kind": "step_label",
+   "panel": "P2",
+   "text": "Compared species groups"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    179.55,
+    68.62,
+    6.29
+   ],
+   "element_id": "step_detail_55",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "We compared species"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    187.12,
+    83.14,
+    6.29
+   ],
+   "element_id": "step_detail_cont_56",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "groups with a linear model"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    194.68,
+    78.98,
+    6.29
+   ],
+   "element_id": "step_detail_cont_57",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "that included mycorrhizal"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    202.25,
+    79.78,
+    6.29
+   ],
+   "element_id": "step_detail_cont_58",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "association as a grouping"
+  },
+  {
+   "bbox_pt": [
+    107.73,
+    209.81,
+    19.59,
+    6.29
+   ],
+   "element_id": "step_detail_cont_59",
+   "evidence": [
+    "E06"
+   ],
+   "kind": "step_detail_cont",
+   "panel": "P2",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E06",
+     "locator": "p.1",
+     "quote": "1 MATERIALS AND METHODS. 1 MATERIALS AND METHODS We compiled plot-level measurements from 48 inventory plots. We extracted topsoil carbon stock, stand age and mycorrhizal association for each plot. We compared species…"
+    }
+   ],
+   "text": "factor."
+  },
+  {
+   "bbox_pt": [
+    205.62,
+    56.16,
+    3.6,
+    5.4
+   ],
+   "element_id": "panel_num_63",
+   "evidence": [],
+   "kind": "panel_num",
+   "panel": "P3",
+   "text": "3"
+  },
+  {
+   "bbox_pt": [
+    212.42,
+    55.81,
+    39.79,
+    6.1
+   ],
+   "element_id": "panel_header_64",
+   "evidence": [],
+   "kind": "panel_header",
+   "panel": "P3",
+   "text": "KEY RESULT"
+  },
+  {
+   "bbox_pt": [
+    211.12,
+    67.27,
+    7.68,
+    5.0
+   ],
+   "element_id": "legend_label_67",
+   "evidence": [],
+   "kind": "legend_label",
+   "panel": null,
+   "text": "AM"
+  },
+  {
+   "bbox_pt": [
+    226.0,
+    67.27,
+    11.04,
+    5.0
+   ],
+   "element_id": "legend_label_69",
+   "evidence": [],
+   "kind": "legend_label",
+   "panel": null,
+   "text": "ECM"
+  },
+  {
+   "bbox_pt": [
+    217.02,
+    77.26,
+    108.43,
+    145.14
+   ],
+   "element_id": "chart_axes_70",
+   "evidence": [],
+   "kind": "chart_axes",
+   "panel": "P3",
+   "text": "Broadleaf; Conifer"
+  },
+  {
+   "bbox_pt": [
+    253.4,
+    229.96,
+    35.65,
+    5.04
+   ],
+   "element_id": "axis_xlabel_71",
+   "evidence": [],
+   "kind": "axis_xlabel",
+   "panel": "P3",
+   "text": "Species group"
+  },
+  {
+   "bbox_pt": [
+    202.7,
+    140.47,
+    5.04,
+    18.72
+   ],
+   "element_id": "axis_ylabel_72",
+   "evidence": [],
+   "kind": "axis_ylabel",
+   "panel": "P3",
+   "text": "C stock"
+  },
+  {
+   "bbox_pt": [
+    339.64,
+    56.16,
+    3.6,
+    5.4
+   ],
+   "element_id": "panel_num_76",
+   "evidence": [],
+   "kind": "panel_num",
+   "panel": "P4",
+   "text": "4"
+  },
+  {
+   "bbox_pt": [
+    346.44,
+    55.81,
+    43.7,
+    6.1
+   ],
+   "element_id": "panel_header_77",
+   "evidence": [],
+   "kind": "panel_header",
+   "panel": "P4",
+   "text": "CONCLUSION"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    67.86,
+    76.56,
+    8.83
+   ],
+   "element_id": "para_79",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "Species selection"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    78.6,
+    56.01,
+    8.83
+   ],
+   "element_id": "para_cont_80",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "shifts topsoil"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    89.34,
+    67.2,
+    8.83
+   ],
+   "element_id": "para_cont_81",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "carbon storage"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    100.07,
+    66.28,
+    8.83
+   ],
+   "element_id": "para_cont_82",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "by roughly one"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    110.81,
+    58.65,
+    8.83
+   ],
+   "element_id": "para_cont_83",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "fifth, which is"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    121.54,
+    70.41,
+    8.83
+   ],
+   "element_id": "para_cont_84",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "large enough to"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    132.28,
+    45.6,
+    8.83
+   ],
+   "element_id": "para_cont_85",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "matter for"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    143.02,
+    77.04,
+    8.83
+   ],
+   "element_id": "para_cont_86",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "management but"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    153.75,
+    59.52,
+    8.83
+   ],
+   "element_id": "para_cont_87",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "small enough"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    164.49,
+    60.48,
+    8.83
+   ],
+   "element_id": "para_cont_88",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "that it cannot"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    175.22,
+    59.52,
+    8.83
+   ],
+   "element_id": "para_cont_89",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "substitute for"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    185.96,
+    39.12,
+    8.83
+   ],
+   "element_id": "para_cont_90",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "emission"
+  },
+  {
+   "bbox_pt": [
+    338.84,
+    196.7,
+    44.68,
+    8.83
+   ],
+   "element_id": "para_cont_91",
+   "evidence": [
+    "E07"
+   ],
+   "kind": "para_cont",
+   "panel": "P4",
+   "source": [
+    {
+     "file": "paper.md",
+     "id": "E07",
+     "locator": "p.1",
+     "quote": "2 RESULTS. 2 RESULTS Broadleaved stands stored 61.9 units of topsoil carbon on average, against 44.4 units in coniferous stands. Within broadleaved stands, arbuscular mycorrhizal plots stored 61.9 units and…"
+    }
+   ],
+   "text": "reduction."
+  },
+  {
+   "bbox_pt": [
+    341.44,
+    213.6,
+    15.36,
+    11.04
+   ],
+   "element_id": "headline_value_93",
+   "evidence": [],
+   "kind": "headline_value",
+   "panel": "P4",
+   "text": "61"
+  },
+  {
+   "bbox_pt": [
+    341.44,
+    223.92,
+    55.81,
+    5.33
+   ],
+   "element_id": "headline_label_94",
+   "evidence": [],
+   "kind": "headline_label",
+   "panel": "P4",
+   "text": "C stock·Broadleaf·AM"
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    236.76,
+    108.15,
+    5.04
+   ],
+   "element_id": "source_line_95",
+   "evidence": [],
+   "kind": "source_line",
+   "panel": null,
+   "text": "Sources: [S1] c_stock.csv · [S2] paper.md"
+  },
+  {
+   "bbox_pt": [
+    9.94,
+    241.36,
+    242.73,
+    5.04
+   ],
+   "element_id": "export_note_96",
+   "evidence": [],
+   "kind": "export_note",
+   "panel": null,
+   "text": "Editable vector source: figure.svg (named, text stays text) · 1800×1050 px @ 300 dpi · plan vv1"
+  }
+ ],
+ "exports": [
+  {
+   "format": "pdf",
+   "page_size_pt": [
+    432.0,
+    252.0
+   ],
+   "path": "figure.pdf",
+   "vector": true
+  },
+  {
+   "dpi": 300,
+   "format": "png",
+   "path": "figure.png",
+   "pixels": [
+    1800,
+    1050
+   ]
+  }
+ ],
+ "figure": {
+  "canvas": {
+   "dpi": 300,
+   "height_pt": 252.0,
+   "width_pt": 432.0
+  },
+  "chart": {
+   "labels": [
+    "Broadleaf",
+    "Conifer"
+   ],
+   "provenance": {
+    "agg": "mean",
+    "error": "column:se",
+    "extracted": [
+     {
+      "label": "Broadleaf",
+      "series": [
+       "AM",
+       "ECM"
+      ],
+      "values": [
+       61.03333333333333,
+       53.13333333333333
+      ]
+     },
+     {
+      "label": "Conifer",
+      "series": [
+       "AM",
+       "ECM"
+      ],
+      "values": [
+       44.89166666666667,
+       37.4
+      ]
+     }
+    ],
+    "file": "c_stock.csv",
+    "file_sha256": "0197e56e5d64f070",
+    "formula": "mean of 'c_stock' per 'species_group' grouped by 'mycorrhiza'",
+    "group": "mycorrhiza",
+    "mode": "computed",
+    "rows_total": 48,
+    "rows_used": 48,
+    "x": "species_group",
+    "y": "c_stock"
+   },
+   "series": [
+    "AM",
+    "ECM"
+   ],
+   "type": "grouped_bar",
+   "unit": "",
+   "ylabel": "C stock"
+  },
+  "language": "en",
+  "reading_order": [
+   {
+    "header": "PROBLEM",
+    "panel": "P1",
+    "role": "problem"
+   },
+   {
+    "header": "APPROACH",
+    "panel": "P2",
+    "role": "method"
+   },
+   {
+    "header": "KEY RESULT",
+    "panel": "P3",
+    "role": "results"
+   },
+   {
+    "header": "CONCLUSION",
+    "panel": "P4",
+    "role": "conclusion"
+   }
+  ],
+  "subtitle": "48 records",
+  "title": "Tree species and mycorrhizal association control topsoil carbon storage in temperate forests"
+ },
+ "reproducibility": {
+  "identical": {
+   "pdf": true,
+   "png": true,
+   "svg": true
+  },
+  "notes": [],
+  "runs": 2,
+  "sha256": {
+   "pdf": {
+    "run1": "385024df71eea66c",
+    "run2": "385024df71eea66c"
+   },
+   "png": {
+    "run1": "49e8252e21e03d01",
+    "run2": "49e8252e21e03d01"
+   },
+   "svg": {
+    "run1": "0bdd1633be4893e7",
+    "run2": "0bdd1633be4893e7"
+   }
+  },
+  "structure_stable": true
+ },
+ "reviewer_guide": "Open figure.svg (editable) next to figure.pdf/PNG. To verify any element, take its element_id from element_sources, read the evidence id, then look up that id in evidence.json, which gives the file, page and the verbatim quote. checks.items records what was measured on the exported files (pixel size, embedded fonts, PDF text round-trip, overflow, colour-blind and grayscale separation).",
+ "schema": "graphical-abstract-result/1.2",
+ "skill": {
+  "name": "graphical-abstract",
+  "version": "1.0"
+ },
+ "sources": {
+  "digest_file": "digest.md",
+  "evidence_count": 16,
+  "evidence_file": "evidence.json",
+  "inputs": [
+   {
+    "bytes": 1363,
+    "file": "c_stock.csv",
+    "kind": "table",
+    "sha256": "0197e56e5d64f070bad55ddf20f59ab55530862d38a8aaaaa3c92968799c6379"
+   },
+   {
+    "bytes": 563,
+    "file": "case.json",
+    "kind": "case_meta",
+    "sha256": "85ed23d9e54be4dd6c77a4181fb684e68b9d887f8476e9f3eaaf177bf4b8b816"
+   },
+   {
+    "bytes": 1439,
+    "file": "paper.md",
+    "kind": "text",
+    "sha256": "c5da7a9e850cbcc11cf537648847ed8590081d8235668247ff79128c7af843f5"
+   },
+   {
+    "bytes": 191,
+    "file": "task.md",
+    "kind": "case_meta",
+    "sha256": "2523edecec932174fede759f24b49855982ef442b5e6b4cada8b550d746adea1"
+   }
+  ]
+ },
+ "status": "OK",
+ "status_reason": "",
+ "summary": "Tree species and mycorrhizal association control topsoil carbon storage in tempe | 4 panels: problem -> method -> results -> conclusion",
+ "uncertainty": {
+  "ambiguities": [],
+  "assumptions": [
+   "layout is generated from a declarative plan, so the same input yields the same geometry",
+   "numbers on the figure are recomputed from the case data file, or quoted verbatim with their evidence id",
+   "font: DejaVu Sans"
+  ],
+  "gaps": [],
+  "human_review": [],
+  "missing": []
+ }
+}

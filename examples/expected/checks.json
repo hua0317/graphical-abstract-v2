@@ -1,0 +1,151 @@
+{
+ "checks": [
+  {
+   "check": "png_pixels",
+   "detail": "1800x1050 px (expected 1800x1050 at 300 dpi)",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "pdf_page_size",
+   "detail": "432.0 x 252.0 pt (expected 432.0 x 252.0)",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "svg_size",
+   "detail": "svg width attribute 432pt",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "pdf_fonts_embedded",
+   "detail": "6 embedded font stream(s); 3 face(s): CPUQYB+DejaVuSans, GAUZHA+DejaVuSans, GPSRVJ+DejaVuSans-Bold",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "svg_text_live",
+   "detail": "71 <text> elements (editable), 150 <g> groups, 0 raster <image>",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "svg_no_raster",
+   "detail": "0 embedded raster image(s) in the editable source",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "svg_font_declared",
+   "detail": "font-family declarations: 'DejaVu Sans', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "pdf_text_roundtrip",
+   "detail": "12/13 labels recovered from the exported PDF via pdftotext (92%)",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "text_inside_panels",
+   "detail": "0 element(s) outside their panel",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "min_font_size",
+   "detail": "smallest text 5.00 pt (floor 5.0); 0 below floor",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "text_overlap",
+   "detail": "0 significant text-text overlap(s)",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "evidence_coverage",
+   "detail": "5/5 elements carry a resolvable evidence id (100%)",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "evidence_used",
+   "detail": "4 distinct evidence ids cited of 16 available",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "palette_colorblind",
+   "detail": "min CIE76 distance: normal 120.2, deuteranopia 162.4, protanopia 152.3 (threshold 8)",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "palette_grayscale",
+   "detail": "min grayscale distance 24.4 (threshold 5)",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "four_elements",
+   "detail": "panel roles in reading order: problem -> method -> results -> conclusion",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "units_present",
+   "detail": "results axis/unit: ylabel='C stock' unit=''",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "legend_present",
+   "detail": "grouped chart legend: yes",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "sources_listed",
+   "detail": "2 source file(s) listed with sha256",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "file_svg",
+   "detail": "figure.svg, 38201 bytes, sha256 0bdd1633be48",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "file_pdf",
+   "detail": "figure.pdf, 44258 bytes, sha256 385024df71ee",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "file_png",
+   "detail": "figure.png, 242332 bytes, sha256 49e8252e21e0",
+   "ok": true,
+   "severity": "info"
+  },
+  {
+   "check": "file_gray",
+   "detail": "figure_gray.png, 117111 bytes, sha256 abf30c79cf8e",
+   "ok": true,
+   "severity": "info"
+  }
+ ],
+ "failed": [],
+ "summary": {
+  "failed": 0,
+  "passed": 23,
+  "ready": true,
+  "total": 23,
+  "warned": 0
+ },
+ "warned": []
+}

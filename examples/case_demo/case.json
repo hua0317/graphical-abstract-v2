@@ -1,0 +1,20 @@
+{
+ "case_id": "demo-en-001",
+ "language": "en",
+ "instruction": "Build a single-page graphical abstract for the attached study. Panels: research question, approach, key result chart, conclusion. Use the supplied c_stock.csv for the results panel; read the manuscript in paper.md.",
+ "constraints": {
+  "canvas": "1800x1050",
+  "dpi": 300,
+  "formats": [
+   "svg",
+   "pdf",
+   "png"
+  ]
+ },
+ "output_contract": {
+  "editable_source": "layered SVG",
+  "exports": "pdf+png",
+  "provenance": "element to source map",
+  "result": "result.json"
+ }
+}

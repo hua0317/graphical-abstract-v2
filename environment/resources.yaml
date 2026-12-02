@@ -1,0 +1,79 @@
+# Runtime requirements for the graphical-abstract skill.
+# Nothing here is installed by the skill: every item is probed at run time and its
+# absence is reported in work/env.json, with a documented degradation (see
+# references/anomaly-matrix.md).
+
+runtime:
+  language: python
+  minimum: "3.9"
+  tested:
+    - "3.11.4 (Windows 11, CPython)"
+    - "3.13.14 (Windows 11, CPython)"
+
+python_packages:
+  required:
+    - name: matplotlib
+      why: the entire typesetter and the chart renderer
+      used_for: [svg, pdf, png, text measurement]
+  recommended:
+    - name: numpy
+      why: array maths inside the chart renderer
+    - name: pymupdf
+      why: primary PDF text backend and page-box reading
+    - name: pypdf
+      why: fallback PDF text backend
+    - name: pillow
+      why: PNG pixel-size verification and greyscale conversion
+    - name: openpyxl
+      why: XLSX input; without it only CSV/TSV tables are read
+
+system_tools:
+  required: []
+  recommended:
+    - name: pdftotext
+      package: poppler-utils
+      why: proves the exported PDF still carries readable text (pdf_text_roundtrip)
+    - name: pdffonts
+      package: poppler-utils
+      why: proves every font in the PDF is embedded
+    - name: pdfinfo
+      package: poppler-utils
+      why: independent MediaBox verification
+  not_used:
+    - name: tesseract
+      why: OCR output cannot be quoted verbatim, so it would break the evidence chain
+
+fonts:
+  # the probe prefers a CJK family that ships a real bold face; see ga_env.find_fonts
+  cjk_preferred:
+    - Source Han Sans SC
+    - Noto Sans CJK SC
+    - Microsoft YaHei
+    - DengXian
+    - PingFang SC
+    - Noto Sans SC
+    - WenQuanYi Zen Hei
+    - SimHei
+  latin_preferred:
+    - DejaVu Sans
+    - Arial
+    - Helvetica
+    - Liberation Sans
+  fallback: >
+    If no CJK-capable family is present, a Chinese case renders in English and the
+    substitution is recorded in result.json (uncertainty.assumptions). Text is never
+    drawn as tofu boxes.
+
+resources:
+  palette: resources/palette.json
+  canvas_default:
+    width_px: 1800
+    height_px: 1050
+    dpi: 300
+    width_pt: 432
+    height_pt: 252
+
+budget:
+  # the skill is CPU-only and single-process; a case renders in a few seconds
+  wall_clock_seconds: 20
+  network: none

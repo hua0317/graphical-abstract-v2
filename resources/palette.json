@@ -1,0 +1,26 @@
+{
+  "_note": "Okabe-Ito derived palette: distinguishable for deuteranopia/protanopia and separable in grayscale. Accents are assigned per panel role so the reading order survives a black-and-white printout.",
+  "ink": "#1B1B1B",
+  "muted": "#5C6B73",
+  "rule": "#CBD5DB",
+  "panel_edge": "#AEBCC4",
+  "panel_bg": "#FFFFFF",
+  "page_bg": "#FFFFFF",
+  "tint": "#F4F7F9",
+  "series": [
+    "#0072B2",
+    "#E69F00",
+    "#009E73",
+    "#D55E00",
+    "#CC79A7",
+    "#56B4E9",
+    "#999999"
+  ],
+  "accent": {
+    "problem": "#0072B2",
+    "method": "#009E73",
+    "mechanism": "#009E73",
+    "results": "#D55E00",
+    "conclusion": "#7A4E9E"
+  }
+}
